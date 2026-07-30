@@ -149,7 +149,7 @@ export const Dashboard: React.FC = () => {
           title="Retrieved / Viewed"
           value={stats?.viewed_secrets || 0}
           icon={Eye}
-          colorTheme="indigo"
+          colorTheme="gold"
           subtitle="Payload erased on read"
         />
         <StatCard
@@ -163,7 +163,7 @@ export const Dashboard: React.FC = () => {
           title="Total Links Created"
           value={stats?.total_secrets || 0}
           icon={KeyRound}
-          colorTheme="blue"
+          colorTheme="yellow"
           subtitle="All time total links created"
         />
       </div>
@@ -327,8 +327,8 @@ export const Dashboard: React.FC = () => {
                         item.status === 'Active'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : item.status === 'Viewed'
-                          ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                          : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          ? 'bg-amber-100/80 text-amber-900 border border-amber-300'
+                          : 'bg-slate-100 text-slate-700 border border-slate-300'
                       }`}>
                         {item.status}
                       </span>

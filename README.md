@@ -10,9 +10,10 @@
 - **Native AES-256 Cryptography**: Secret payloads are encrypted natively using AES-256 ciphers before database storage.
 - **Single-Use Delivery (`/s/:key`)**: Recipient link serves payload once and **immediately wipes ciphertext from database**.
 - **Integrated Password Generator**: Customizable length (8 to 64 chars) with toggles for uppercase, lowercase, numbers, and symbols.
-- **Role-Based Access Control (RBAC)**: `Admin`, `Technician`, `Viewer` roles with password change options.
+- **User Account Management**: Full CRUD controls with Add User, Edit Email, Delete User, and Reset Password actions.
+- **Role-Based Access Control (RBAC)**: `Admin`, `Technician`, `Viewer` roles.
 - **Audit Logging**: Immutable security tracking for logins, secret creation, recipient retrieval, and manual burns.
-- **Light & Dark Minimal Themes**: Sleek Amber & Gold themed enterprise dashboard UI.
+- **Yellow & Gold Theme**: Elegant, warm enterprise dashboard and login UI styling.
 
 ---
 
@@ -27,11 +28,9 @@ Add an **A Record** pointing to your server's public IP address:
 |---|---|---|---|---|
 | **A** | `secretflow` | `YOUR_PI_PUBLIC_IP` | Proxied (Orange Cloud) | Auto |
 
-*(If using a root domain, set Host to `@`)*
-
 ---
 
-### 2. Reverse Proxy Setup (Cloudflare Tunnel / NGINX / NGINX Proxy Manager)
+### 2. Reverse Proxy Setup (Cloudflare Tunnel / NGINX)
 
 #### Option A: Port Forwarding / Cloudflare Tunnel
 - Route incoming HTTPS requests (`443`) for `secretflow.opsspheretech.in` to internal port **`3080`** (Frontend web server container).
@@ -54,39 +53,10 @@ server {
 
 ---
 
-## ⚙️ Environment Variables Reference (`.env`)
+## 🔑 Initial Default Admin Account
 
-| Variable | Default Value | Description |
-|---|---|---|
-| `SECRET_KEY` | *(Generated random hex)* | Master JWT & AES-256 key |
-| `DATABASE_URL` | `sqlite:////app/data/secret_portal.db` | SQLite database path |
-| `DEFAULT_TTL` | `3600` | Default expiration time in seconds (1 Hour) |
-| `DEFAULT_SECRET_TYPE` | `Administrator Password` | Pre-selected secret category |
+| Username | Email | Role | Default Password |
+|---|---|---|---|
+| `Admin` | `admin@test.com` | Admin | `AdminPass123!` |
 
----
-
-## 🚀 Quick Deployment (Docker Compose)
-
-```bash
-# 1. Clone repository
-git clone https://github.com/prabinat/SecretFlow.git
-cd SecretFlow
-
-# 2. Start containers
-docker compose up -d --build
-```
-
-- **Web Portal**: `http://localhost:3080` (or `https://secretflow.opsspheretech.in`)
-- **Backend API**: `http://localhost:8088/api/health`
-
----
-
-## 🔑 Default Credentials
-
-| Username | Role | Default Password |
-|---|---|---|
-| `Prabin` | Admin | `AdminPass123!` |
-| `Gilbert` | Technician | `TechPass123!` |
-| `Ibrahim` | Viewer | `ViewerPass123!` |
-
-*Change passwords immediately after first login via the user profile footer.*
+*Change password immediately after first login via the user profile footer or Users page.*

@@ -173,6 +173,14 @@ export const api = {
     return handleResponse<User>(res);
   },
 
+  async deleteUser(userId: number): Promise<{ message: string }> {
+    const res = await fetch(`${API_BASE}/users/${userId}`, {
+      method: 'DELETE',
+      headers: { ...getAuthHeader() }
+    });
+    return handleResponse<{ message: string }>(res);
+  },
+
   // Audit Logs
   async getAuditLogs(params?: { search?: string; action?: string }): Promise<AuditLog[]> {
     const query = new URLSearchParams();

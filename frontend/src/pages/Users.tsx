@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Users as UsersIcon, UserPlus, Shield, CheckCircle, XCircle, AlertCircle, RefreshCw } from 'lucide-react';
+import { Users as UsersIcon, UserPlus, Shield, CheckCircle, XCircle, AlertCircle, RefreshCw, Trash2, Key, Mail } from 'lucide-react';
 import { User, UserRole } from '../types';
 import { api } from '../services/api';
 
@@ -75,23 +75,57 @@ export const UsersPage: React.FC = () => {
     }
   };
 
+  const handleDeleteUser = async (user: User) => {
+    if (!window.confirm(`Are you sure you want to permanently delete user account '${user.username}'?`)) {
+      return;
+    }
+    try {
+      await api.deleteUser(user.id);
+      fetchUsers();
+    } catch (err: any) {
+      alert(err.message || 'Failed to delete user account');
+    }
+  };
+
+  const handleResetPassword = (user: User) => {
+    const newPwd = prompt(`Enter new password for '${user.username}':`);
+    if (newPwd && newPwd.length >= 6) {
+      api.updateUser(user.id, { password: newPwd })
+        .then(() => alert(`Password updated successfully for user ${user.username}`))
+        .catch((err) => alert(err.message || 'Failed to update password'));
+    } else if (newPwd !== null) {
+      alert('Password must be at least 6 characters long.');
+    }
+  };
+
+  const handleEditEmail = (user: User) => {
+    const newEmail = prompt(`Enter new email address for '${user.username}':`, user.email);
+    if (newEmail && newEmail.includes('@')) {
+      api.updateUser(user.id, { email: newEmail })
+        .then(() => alert(`Email updated for ${user.username}`))
+        .catch((err) => alert(err.message || 'Failed to update email'));
+    } else if (newEmail !== null) {
+      alert('Please enter a valid email address.');
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Internal User Management</h2>
+          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">User Account Management</h2>
           <p className="text-xs text-slate-500">
-            Control internal technician access and Role-Based Access Controls (RBAC).
+            Control technician access and Role-Based Access Controls (RBAC).
           </p>
         </div>
 
         <button
           onClick={() => setShowCreateModal(true)}
-          className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-sky-600/20 transition-all flex items-center gap-2"
+          className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
         >
           <UserPlus className="w-4 h-4" />
-          <span>Add Internal User</span>
+          <span>Add User Account</span>
         </button>
       </div>
 
@@ -120,17 +154,28 @@ export const UsersPage: React.FC = () => {
               {users.map((u) => (
                 <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-3.5 px-6 font-bold text-slate-900 flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-slate-900 text-sky-400 font-bold flex items-center justify-center text-xs">
+                    <div className="w-8 h-8 rounded-full bg-slate-900 text-amber-400 font-bold flex items-center justify-center text-xs">
                       {u.username.slice(0, 2).toUpperCase()}
                     </div>
                     <span>{u.username}</span>
                   </td>
-                  <td className="py-3.5 px-6 text-slate-600 font-medium">{u.email}</td>
+                  <td className="py-3.5 px-6 text-slate-600 font-medium">
+                    <div className="flex items-center gap-1.5">
+                      <span>{u.email}</span>
+                      <button
+                        onClick={() => handleEditEmail(u)}
+                        className="text-slate-400 hover:text-amber-700 p-1"
+                        title="Edit User Email"
+                      >
+                        <Mail className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </td>
                   <td className="py-3.5 px-6">
                     <select
                       value={u.role}
                       onChange={(e) => changeUserRole(u, e.target.value as UserRole)}
-                      className="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-sky-500"
+                      className="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-amber-500"
                     >
                       <option value="Admin">Admin</option>
                       <option value="Technician">Technician</option>
@@ -153,17 +198,9 @@ export const UsersPage: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-6 text-right space-x-2">
                     <button
-                      onClick={() => {
-                        const newPwd = prompt(`Enter new password for user '${u.username}':`);
-                        if (newPwd && newPwd.length >= 6) {
-                          api.updateUser(u.id, { password: newPwd })
-                            .then(() => alert(`Password updated for ${u.username}`))
-                            .catch((err) => alert(err.message || 'Failed to update password'));
-                        } else if (newPwd !== null) {
-                          alert('Password must be at least 6 characters.');
-                        }
-                      }}
-                      className="px-2.5 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded font-semibold text-[11px] border border-sky-200 transition-colors"
+                      onClick={() => handleResetPassword(u)}
+                      className="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 rounded font-semibold text-[11px] border border-amber-200 transition-colors"
+                      title="Reset User Password"
                     >
                       Reset Password
                     </button>
@@ -172,11 +209,19 @@ export const UsersPage: React.FC = () => {
                       onClick={() => toggleUserActive(u)}
                       className={`px-3 py-1 rounded font-semibold text-[11px] transition-colors ${
                         u.is_active
-                          ? 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200'
+                          ? 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
                           : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
                       }`}
                     >
                       {u.is_active ? 'Deactivate' : 'Enable Account'}
+                    </button>
+
+                    <button
+                      onClick={() => handleDeleteUser(u)}
+                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors inline-flex items-center"
+                      title="Delete User Account"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </td>
                 </tr>
@@ -191,7 +236,7 @@ export const UsersPage: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-              <h3 className="font-bold text-lg">Create New Technician Account</h3>
+              <h3 className="font-bold text-lg">Add New User Account</h3>
               <button
                 onClick={() => setShowCreateModal(false)}
                 className="text-slate-400 hover:text-white"
@@ -215,7 +260,7 @@ export const UsersPage: React.FC = () => {
                   value={newUsername}
                   onChange={(e) => setNewUsername(e.target.value)}
                   placeholder="e.g. John"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -226,8 +271,8 @@ export const UsersPage: React.FC = () => {
                   required
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
-                  placeholder="john@opsphere.local"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                  placeholder="john@test.com"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -238,8 +283,8 @@ export const UsersPage: React.FC = () => {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                  placeholder="Minimum 6 characters"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -248,10 +293,10 @@ export const UsersPage: React.FC = () => {
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as UserRole)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold focus:border-amber-500 focus:outline-none"
                 >
-                  <option value="Admin">Admin (Full Control & Config)</option>
-                  <option value="Technician">Technician (Create & History)</option>
+                  <option value="Admin">Admin (Full Control)</option>
+                  <option value="Technician">Technician (Create &amp; History)</option>
                   <option value="Viewer">Viewer (Read-Only Metrics)</option>
                 </select>
               </div>
@@ -267,7 +312,7 @@ export const UsersPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={createLoading}
-                  className="px-4 py-2 bg-sky-600 text-white rounded-lg text-xs font-semibold hover:bg-sky-700 disabled:opacity-50"
+                  className="px-4 py-2 bg-amber-500 text-white rounded-lg text-xs font-semibold hover:bg-amber-600 disabled:opacity-50"
                 >
                   {createLoading ? 'Creating...' : 'Create Account'}
                 </button>

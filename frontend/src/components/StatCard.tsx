@@ -5,38 +5,38 @@ interface StatCardProps {
   title: string;
   value: number | string;
   icon: LucideIcon;
-  colorTheme: 'blue' | 'emerald' | 'indigo' | 'amber';
+  colorTheme: 'amber' | 'emerald' | 'gold' | 'yellow';
   subtitle?: string;
 }
 
 const themeStyles = {
-  blue: {
-    bg: 'bg-blue-50',
-    border: 'border-blue-200',
-    text: 'text-blue-700',
-    iconBg: 'bg-blue-500',
-    accentText: 'text-blue-600'
+  amber: {
+    bg: 'bg-amber-50',
+    border: 'border-amber-200',
+    text: 'text-amber-800',
+    iconBg: 'bg-amber-500',
+    accentText: 'text-amber-700'
   },
   emerald: {
     bg: 'bg-emerald-50',
     border: 'border-emerald-200',
-    text: 'text-emerald-700',
+    text: 'text-emerald-800',
     iconBg: 'bg-emerald-500',
-    accentText: 'text-emerald-600'
+    accentText: 'text-emerald-700'
   },
-  indigo: {
-    bg: 'bg-indigo-50',
-    border: 'border-indigo-200',
-    text: 'text-indigo-700',
-    iconBg: 'bg-indigo-500',
-    accentText: 'text-indigo-600'
+  gold: {
+    bg: 'bg-amber-50/80',
+    border: 'border-amber-300',
+    text: 'text-amber-900',
+    iconBg: 'bg-yellow-500',
+    accentText: 'text-amber-800'
   },
-  amber: {
-    bg: 'bg-amber-50',
-    border: 'border-amber-200',
-    text: 'text-amber-700',
-    iconBg: 'bg-amber-500',
-    accentText: 'text-amber-600'
+  yellow: {
+    bg: 'bg-yellow-50',
+    border: 'border-yellow-200',
+    text: 'text-yellow-900',
+    iconBg: 'bg-yellow-500',
+    accentText: 'text-yellow-800'
   }
 };
 
@@ -47,13 +47,13 @@ export const StatCard: React.FC<StatCardProps> = ({
   colorTheme,
   subtitle
 }) => {
-  const theme = themeStyles[colorTheme];
+  const theme = themeStyles[colorTheme] || themeStyles.amber;
 
   return (
-    <div className={`p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden`}>
+    <div className={`p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden`}>
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">{title}</p>
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{title}</p>
           <h3 className="text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">{value}</h3>
           {subtitle && <p className="text-xs text-slate-500 mt-1">{subtitle}</p>}
         </div>

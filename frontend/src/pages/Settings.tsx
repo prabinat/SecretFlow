@@ -88,7 +88,7 @@ export const SettingsPage: React.FC = () => {
         {/* Self-Hosted Engine Security Box */}
         <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-6">
           <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -102,7 +102,7 @@ export const SettingsPage: React.FC = () => {
               <label className="block text-xs font-bold text-slate-700 uppercase mb-2">Engine Architecture</label>
               <div className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>100% Native Self-Hosted (No External APIs)</span>
+                <span>100% Native Self-Hosted Engine</span>
               </div>
             </div>
 
@@ -119,7 +119,7 @@ export const SettingsPage: React.FC = () => {
         {/* Application Defaults Box */}
         <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-6">
           <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 border border-purple-200 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
               <Server className="w-5 h-5" />
             </div>
             <div>
@@ -136,7 +136,7 @@ export const SettingsPage: React.FC = () => {
                 disabled={!isAdmin}
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100"
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100 focus:border-amber-500 focus:outline-none"
               />
             </div>
 
@@ -146,7 +146,7 @@ export const SettingsPage: React.FC = () => {
                 disabled={!isAdmin}
                 value={defaultTtl}
                 onChange={(e) => setDefaultTtl(parseInt(e.target.value, 10))}
-                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100"
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100 focus:border-amber-500 focus:outline-none"
               >
                 <option value={900}>15 Minutes</option>
                 <option value={3600}>1 Hour</option>
@@ -162,7 +162,7 @@ export const SettingsPage: React.FC = () => {
                 disabled={!isAdmin}
                 value={defaultSecretType}
                 onChange={(e) => setDefaultSecretType(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100"
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 disabled:bg-slate-100 focus:border-amber-500 focus:outline-none"
               >
                 <option value="Administrator Password">Administrator Password</option>
                 <option value="VPN Credentials">VPN Credentials</option>
@@ -180,7 +180,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving Changes...' : 'Save Settings'}</span>

@@ -1,193 +1,184 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import {
+  ShieldAlert,
   ShieldCheck,
+  Lock,
   Eye,
   EyeOff,
   Copy,
-  Check,
-  Lock,
-  ShieldAlert,
-  AlertCircle
+  CheckCircle2,
+  AlertTriangle,
+  Flame,
+  Clock,
+  KeyRound
 } from 'lucide-react';
 import { api } from '../services/api';
+import { PublicSecretPayload } from '../types';
 
 export const PublicSecretView: React.FC = () => {
   const { key } = useParams<{ key: string }>();
 
-  const [loading, setLoading] = useState(true);
-  const [passphraseRequired, setPassphraseRequired] = useState(false);
   const [passphrase, setPassphrase] = useState('');
-  const [secretContent, setSecretContent] = useState<string | null>(null);
-  const [secretType, setSecretType] = useState<string>('Secure Payload');
-  const [createdBy, setCreatedBy] = useState<string>('OpsSphere MSP');
-  const [showSecret, setShowSecret] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [payload, setPayload] = useState<PublicSecretPayload | null>(null);
 
-  useEffect(() => {
-    if (key) {
-      fetchSecret();
-    }
-  }, [key]);
+  const [showMask, setShowMask] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [burned, setBurned] = useState(false);
 
-  const fetchSecret = async (pass?: string) => {
+  const handleFetchSecret = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!key) return;
+
     setLoading(true);
     setError(null);
+
     try {
-      const res = await api.getPublicSecret(key!, pass);
-      if (res.passphrase_required) {
-        setPassphraseRequired(true);
-        if (res.secret_type) setSecretType(res.secret_type);
-        if (res.created_by) setCreatedBy(res.created_by);
-      } else if (res.secret_content) {
-        setPassphraseRequired(false);
-        setSecretContent(res.secret_content);
-        if (res.secret_type) setSecretType(res.secret_type);
-        if (res.created_by) setCreatedBy(res.created_by);
-      }
+      const data = await api.viewPublicSecret(key, passphrase || undefined);
+      setPayload(data);
+      setBurned(true);
     } catch (err: any) {
-      setError(err.message || 'This secret link has expired or has already been retrieved and erased.');
+      setError(err.message || 'Failed to retrieve secret payload.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handlePassphraseSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!passphrase) return;
-    fetchSecret(passphrase);
-  };
-
   const handleCopy = () => {
-    if (!secretContent) return;
-    navigator.clipboard.writeText(secretContent);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (payload?.secret_content) {
+      navigator.clipboard.writeText(payload.secret_content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 lg:p-8 relative overflow-hidden text-slate-100">
+      {/* Background Decorative Gold Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-lg w-full relative z-10">
-        {/* Header Branding */}
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-sky-500/20 ring-1 ring-white/20 mb-3">
-            <ShieldCheck className="w-8 h-8 text-white" />
+      <div className="max-w-xl w-full bg-slate-900 border border-amber-500/20 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-10 relative z-10 space-y-6">
+        
+        {/* Brand Header */}
+        <div className="text-center space-y-2">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-slate-950 mx-auto shadow-xl shadow-amber-500/20 ring-1 ring-white/20 mb-3">
+            <ShieldAlert className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Secure Secret Delivery</h1>
-          <p className="text-xs text-slate-400 mt-1">Single-Use Confidential Access</p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">Secure Secret Portal</h1>
+          <p className="text-xs text-amber-400 font-semibold tracking-wider uppercase">Single-Use Credential Delivery</p>
         </div>
 
-        {/* Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6 lg:p-8 backdrop-blur-xl">
-          {loading ? (
-            <div className="py-12 text-center space-y-3">
-              <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-slate-400 font-medium">Decrypting payload securely...</p>
-            </div>
-          ) : error ? (
-            <div className="py-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-red-950/60 border border-red-800/80 text-red-400 flex items-center justify-center mx-auto">
-                <AlertCircle className="w-6 h-6" />
+        {loading ? (
+          <div className="py-12 text-center space-y-4">
+            <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-xs text-slate-400 font-medium">Decrypting single-use secret link...</p>
+          </div>
+        ) : payload ? (
+          /* Secret Display Box */
+          <div className="space-y-6 animate-in fade-in zoom-in duration-200">
+            
+            {/* Single-Use Warning Box */}
+            <div className="p-4 bg-amber-950/40 border border-amber-500/30 rounded-2xl flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="text-xs text-amber-200 leading-relaxed">
+                <strong className="font-bold text-white block mb-0.5">Single-Use Delivery</strong>
+                For your security, this payload will be permanently erased once you leave or refresh this page. Please copy your credentials now.
               </div>
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-white">Link Unavailable</h3>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">{error}</p>
-              </div>
             </div>
-          ) : passphraseRequired ? (
-            /* Passphrase Required Form */
-            <form onSubmit={handlePassphraseSubmit} className="space-y-5">
-              <div className="text-center space-y-1">
-                <div className="w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center mx-auto mb-2">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Passphrase Required</h3>
-                <p className="text-xs text-slate-400">
-                  This payload is passphrase-protected by {createdBy}.
-                </p>
+
+            {/* Secret Content Output */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  Secret Content
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowMask(!showMask)}
+                  className="flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 transition-colors font-medium"
+                >
+                  {showMask ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  <span>{showMask ? 'Mask' : 'Unmask'}</span>
+                </button>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  Passphrase
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={passphrase}
-                  onChange={(e) => setPassphrase(e.target.value)}
-                  placeholder="Enter secret passphrase"
-                  className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
+              <div className="relative">
+                <textarea
+                  readOnly
+                  rows={4}
+                  value={payload.secret_content}
+                  className="w-full p-4 bg-slate-950 border border-slate-800 rounded-2xl text-sm font-mono text-emerald-400 focus:outline-none resize-none tracking-wide"
+                  style={{
+                    WebkitTextSecurity: showMask ? 'disc' : 'none'
+                  } as React.CSSProperties}
                 />
               </div>
+            </div>
 
-              <button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-sky-500/25 transition-all duration-150 flex items-center justify-center gap-2"
-              >
-                <Lock className="w-4 h-4" />
-                <span>Unlock &amp; View Payload</span>
-              </button>
-            </form>
-          ) : secretContent ? (
-            /* Revealed Secret Display */
-            <div className="space-y-6">
-              {/* Single-Use Banner */}
-              <div className="p-4 bg-sky-950/40 border border-sky-800/60 rounded-2xl flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-sky-200 leading-relaxed">
-                  <span className="font-bold text-white">Single-Use Secure Delivery</span>
-                  <p className="text-slate-300 mt-0.5">
-                    For your security, this payload will be permanently erased once you leave or refresh this page. Please copy your credentials now.
-                  </p>
-                </div>
+            {/* Copy Action Button */}
+            <button
+              onClick={handleCopy}
+              className={`w-full py-3.5 font-bold text-sm rounded-xl transition-all duration-150 flex items-center justify-center gap-2 ${
+                copied
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 shadow-lg shadow-amber-500/25'
+              }`}
+            >
+              {copied ? (
+                <>
+                  <CheckCircle2 className="w-5 h-5" />
+                  <span>Copied to Clipboard!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-5 h-5" />
+                  <span>Copy Payload Credentials</span>
+                </>
+              )}
+            </button>
+          </div>
+        ) : (
+          /* Passphrase Entry / Initial View Prompt */
+          <div className="space-y-6">
+            {error && (
+              <div className="p-4 bg-red-950/60 border border-red-800/80 rounded-2xl text-red-300 text-xs flex items-center gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+                <span>{error}</span>
               </div>
+            )}
 
-              {/* Secret Payload Box */}
+            <form onSubmit={handleFetchSecret} className="space-y-5">
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    {secretType}
-                  </span>
-                  <button
-                    onClick={() => setShowSecret(!showSecret)}
-                    className="flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 transition-colors font-medium"
-                  >
-                    {showSecret ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    <span>{showSecret ? 'Hide Content' : 'Reveal Content'}</span>
-                  </button>
-                </div>
-
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  Passphrase (If Required)
+                </label>
                 <div className="relative">
-                  <textarea
-                    readOnly
-                    rows={4}
-                    value={secretContent}
-                    style={{ WebkitTextSecurity: showSecret ? 'none' : 'disc' } as React.CSSProperties}
-                    className="w-full p-4 bg-slate-950 border border-slate-800 rounded-2xl text-sm font-mono text-white focus:outline-none resize-none leading-relaxed"
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <input
+                    type="password"
+                    value={passphrase}
+                    onChange={(e) => setPassphrase(e.target.value)}
+                    placeholder="Enter passphrase if provided by sender..."
+                    className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                   />
                 </div>
               </div>
 
-              {/* Copy Action */}
               <button
-                onClick={handleCopy}
-                className={`w-full py-3.5 font-bold text-sm rounded-xl shadow-lg transition-all duration-150 flex items-center justify-center gap-2 ${
-                  copied
-                    ? 'bg-emerald-600 text-white shadow-emerald-600/25'
-                    : 'bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-sky-500/25'
-                }`}
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm rounded-xl shadow-lg shadow-amber-500/25 transition-all duration-150 flex items-center justify-center gap-2"
               >
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? 'Copied to Clipboard!' : 'Copy Secret Content'}</span>
+                <Eye className="w-5 h-5" />
+                <span>View Secret Link</span>
               </button>
-            </div>
-          ) : null}
-        </div>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );

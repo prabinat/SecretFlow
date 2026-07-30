@@ -47,7 +47,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ secret, onClose }) =
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Eye className="w-5 h-5 text-sky-400" />
+            <Eye className="w-5 h-5 text-amber-400" />
             <h3 className="font-bold text-lg">Secret Receipt & Status</h3>
           </div>
           <button
@@ -175,7 +175,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ secret, onClose }) =
               />
               <button
                 onClick={handleCopy}
-                className="px-3 py-2 bg-sky-600 text-white rounded-lg text-xs font-semibold hover:bg-sky-700 transition-colors flex items-center gap-1 shrink-0"
+                className="px-3 py-2 bg-amber-500 text-white rounded-lg text-xs font-semibold hover:bg-amber-600 transition-colors flex items-center gap-1 shrink-0"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>{copied ? 'Copied!' : 'Copy Link'}</span>

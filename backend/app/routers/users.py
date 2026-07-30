@@ -35,7 +35,7 @@ def create_user(
         db=db,
         username=current_user.username,
         user_id=current_user.id,
-        action="Created User",
+        action="Created User Account",
         ip_address=client_ip,
         object_target=f"User: {new_user.username}",
         result="Success",
@@ -63,10 +63,40 @@ def update_user(
         db=db,
         username=current_user.username,
         user_id=current_user.id,
-        action="Updated User",
+        action="Updated User Account",
         ip_address=client_ip,
         object_target=f"User: {updated_user.username}",
         result="Success"
     )
 
     return updated_user
+
+@router.delete("/{user_id}")
+def delete_user(
+    user_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.require_roles(["Admin"]))
+):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    target_user = crud.get_user_by_id(db, user_id)
+    if not target_user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    if target_user.id == current_user.id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own active admin account")
+
+    db.delete(target_user)
+    db.commit()
+
+    crud.log_audit_action(
+        db=db,
+        username=current_user.username,
+        user_id=current_user.id,
+        action="Deleted User Account",
+        ip_address=client_ip,
+        object_target=f"User: {target_user.username}",
+        result="Success"
+    )
+
+    return {"message": f"User account '{target_user.username}' deleted successfully"}
