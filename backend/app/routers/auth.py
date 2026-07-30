@@ -2,11 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app import schemas, crud, security, auth, models
+from app.rate_limiter import limiter
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 @router.post("/login")
 def login(login_req: schemas.LoginRequest, request: Request, db: Session = Depends(get_db)):
+    limiter.check_rate_limit(request, key="login", max_requests=5, window_seconds=60)
     user = crud.get_user_by_username(db, username=login_req.username)
     client_ip = request.client.host if request.client else "127.0.0.1"
 

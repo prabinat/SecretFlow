@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request, Query
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app import schemas, crud, models, auth, security
+from app.rate_limiter import limiter
 
 router = APIRouter(prefix="/api/secrets", tags=["Secrets"])
 
@@ -15,6 +16,7 @@ def create_secret(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.require_roles(["Admin", "Technician"]))
 ):
+    limiter.check_rate_limit(request, key="create_secret", max_requests=20, window_seconds=60)
     client_ip = request.client.host if request.client else "127.0.0.1"
 
     # Generate unique self-hosted secret token & metadata key

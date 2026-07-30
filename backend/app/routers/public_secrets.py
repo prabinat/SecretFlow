@@ -4,14 +4,17 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app import models, crud, security
+from app.rate_limiter import limiter
 
 router = APIRouter(prefix="/api/public", tags=["Public Secrets"])
 
 @router.get("/s/{secret_key}/info")
 def get_public_secret_info(
     secret_key: str,
+    request: Request,
     db: Session = Depends(get_db)
 ):
+    limiter.check_rate_limit(request, key="public_secret_info", max_requests=15, window_seconds=60)
     meta = crud.get_secret_metadata_by_key(db, secret_key)
     now = datetime.now(timezone.utc).replace(tzinfo=None)
 
@@ -51,6 +54,7 @@ def get_public_secret(
     passphrase: Optional[str] = None,
     db: Session = Depends(get_db)
 ):
+    limiter.check_rate_limit(request, key="public_secret_reveal", max_requests=10, window_seconds=60)
     client_ip = request.client.host if request.client else "127.0.0.1"
     meta = crud.get_secret_metadata_by_key(db, secret_key)
     
