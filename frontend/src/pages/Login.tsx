@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldAlert, Lock, User, AlertCircle, KeyRound, ExternalLink } from 'lucide-react';
+import { Lock, User, AlertCircle, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { SecretFlowLogo } from '../components/SecretFlowLogo';
@@ -42,10 +42,14 @@ export const Login: React.FC = () => {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl w-full bg-white border border-amber-200/80 rounded-3xl shadow-2xl shadow-amber-500/10 overflow-hidden grid grid-cols-1 lg:grid-cols-2 relative z-10">
-
+        
         {/* Left Side: Rich Warm Gold Hero Banner */}
         <div className="relative hidden lg:flex flex-col justify-between p-10 bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-600 text-slate-950 overflow-hidden">
-          <div className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-overlay" style={{ backgroundImage: "url('/security_hero.png')" }} />
+          {/* Clean Abstract Background Image Overlay */}
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay"
+            style={{ backgroundImage: "url('/security_hero.png')" }}
+          />
 
           {/* Top Logo */}
           <div className="relative z-10 flex items-center gap-3">
@@ -76,11 +80,9 @@ export const Login: React.FC = () => {
         <div className="p-8 lg:p-12 flex flex-col justify-center bg-white">
           {/* Mobile Header Logo */}
           <div className="text-center lg:hidden mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-slate-950 mx-auto shadow-xl mb-3">
-              <ShieldAlert className="w-7 h-7" />
-            </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Secret Flow Portal</h1>
-            <p className="text-xs text-slate-500 mt-1">Internal Management Portal</p>
+            <SecretFlowLogo size="lg" className="mx-auto mb-2" />
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Secret Flow</h1>
+            <p className="text-xs text-amber-700 font-bold uppercase mt-0.5">Security Portal</p>
           </div>
 
           <div className="mb-8">
