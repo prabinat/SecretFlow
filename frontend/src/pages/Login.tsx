@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldAlert, Lock, User, AlertCircle, KeyRound, ShieldCheck } from 'lucide-react';
+import { ShieldAlert, Lock, User, AlertCircle, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 
@@ -39,44 +39,33 @@ export const Login: React.FC = () => {
       {/* Background Decorative Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 relative z-10">
+      <div className="max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 relative z-10">
         
-        {/* Left Side: Professional Graphic Hero Banner */}
+        {/* Left Side: Clean Security Visual Banner */}
         <div className="relative hidden lg:flex flex-col justify-between p-10 bg-slate-950 border-r border-slate-800/80 overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity" style={{ backgroundImage: "url('/security_hero.png')" }} />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
 
           {/* Top Logo */}
           <div className="relative z-10 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 ring-1 ring-white/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30">
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
               <h2 className="font-bold text-white text-lg leading-tight">Secure Secret</h2>
-              <p className="text-xs text-sky-400 font-semibold uppercase tracking-wider">Internal MSP Portal</p>
+              <p className="text-xs text-sky-400 font-semibold uppercase tracking-wider">Internal Management Portal</p>
             </div>
           </div>
 
-          {/* Middle Info Overlay */}
-          <div className="relative z-10 space-y-4 my-auto py-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold">
-              <ShieldCheck className="w-4 h-4 text-sky-400" />
-              <span>Zero-Knowledge Proxy Layer</span>
-            </div>
-
+          {/* Middle Banner Info */}
+          <div className="relative z-10 space-y-3 my-auto py-12">
             <h3 className="text-3xl font-extrabold text-white leading-tight tracking-tight">
-              Enterprise Secret & Credential Lifecycle Management
+              One-Time Password & Secret Sharing Portal
             </h3>
 
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
-              Securely generate, manage, and audit one-time credential links without storing unencrypted secrets or logging raw data payloads.
+              Generate secure temporary credential links for client accounts and internal operations.
             </p>
-          </div>
-
-          {/* Bottom Security Badge */}
-          <div className="relative z-10 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
-            <span>HTTP Basic Auth Proxy</span>
-            <span>AES-256 JWT Sessions</span>
           </div>
         </div>
 
@@ -88,12 +77,12 @@ export const Login: React.FC = () => {
               <ShieldAlert className="w-7 h-7" />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-tight">Secure Secret Portal</h1>
-            <p className="text-xs text-slate-400 mt-1">Internal MSP Management Layer</p>
+            <p className="text-xs text-slate-400 mt-1">Internal Management Portal</p>
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-extrabold text-white tracking-tight">Sign In to Dashboard</h2>
-            <p className="text-xs text-slate-400 mt-1">Enter your internal technician credentials to proceed</p>
+            <h2 className="text-2xl font-extrabold text-white tracking-tight">Sign In</h2>
+            <p className="text-xs text-slate-400 mt-1">Enter your account credentials to access the portal</p>
           </div>
 
           {error && (
@@ -152,15 +141,11 @@ export const Login: React.FC = () => {
               ) : (
                 <>
                   <KeyRound className="w-4 h-4" />
-                  <span>Authenticate Portal</span>
+                  <span>Sign In</span>
                 </>
               )}
             </button>
           </form>
-
-          <p className="text-center text-slate-600 text-xs mt-8">
-            Zero-Knowledge API Proxy • OpsSphere Managed Portal
-          </p>
         </div>
       </div>
     </div>
