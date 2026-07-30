@@ -81,7 +81,7 @@ export const HistoryPage: React.FC = () => {
       setBurnTargetId(null);
       fetchSecrets();
     } catch (err: any) {
-      alert(err.message || 'Failed to burn secret');
+      setError(err.message || 'Failed to burn secret');
     } finally {
       setBurnLoading(false);
     }

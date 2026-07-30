@@ -4,6 +4,7 @@ import { User, UserRole } from '../types';
 import { api } from '../services/api';
 import { EditEmailModal } from '../components/EditEmailModal';
 import { ResetUserPasswordModal } from '../components/ResetUserPasswordModal';
+import { ConfirmDeleteUserModal } from '../components/ConfirmDeleteUserModal';
 
 export const UsersPage: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -19,9 +20,11 @@ export const UsersPage: React.FC = () => {
   const [createLoading, setCreateLoading] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
 
-  // Modals for Edit Email & Reset Password
+  // Modals for Edit Email, Reset Password & Delete User
   const [selectedUserForEmail, setSelectedUserForEmail] = useState<User | null>(null);
   const [selectedUserForPassword, setSelectedUserForPassword] = useState<User | null>(null);
+  const [selectedUserForDelete, setSelectedUserForDelete] = useState<User | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const fetchUsers = async () => {
     setLoading(true);
@@ -68,7 +71,7 @@ export const UsersPage: React.FC = () => {
       await api.updateUser(user.id, { is_active: !user.is_active });
       fetchUsers();
     } catch (err: any) {
-      alert(err.message || 'Failed to update user state');
+      setError(err.message || 'Failed to update user state');
     }
   };
 
@@ -77,19 +80,21 @@ export const UsersPage: React.FC = () => {
       await api.updateUser(user.id, { role });
       fetchUsers();
     } catch (err: any) {
-      alert(err.message || 'Failed to update user role');
+      setError(err.message || 'Failed to update user role');
     }
   };
 
-  const handleDeleteUser = async (user: User) => {
-    if (!window.confirm(`Are you sure you want to permanently delete user account '${user.username}'?`)) {
-      return;
-    }
+  const confirmDeleteUser = async () => {
+    if (!selectedUserForDelete) return;
+    setDeleteLoading(true);
     try {
-      await api.deleteUser(user.id);
+      await api.deleteUser(selectedUserForDelete.id);
+      setSelectedUserForDelete(null);
       fetchUsers();
     } catch (err: any) {
-      alert(err.message || 'Failed to delete user account');
+      setError(err.message || 'Failed to delete user account');
+    } finally {
+      setDeleteLoading(false);
     }
   };
 
@@ -201,7 +206,7 @@ export const UsersPage: React.FC = () => {
                     </button>
 
                     <button
-                      onClick={() => handleDeleteUser(u)}
+                      onClick={() => setSelectedUserForDelete(u)}
                       className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors inline-flex items-center"
                       title="Delete User Account"
                     >
@@ -320,6 +325,15 @@ export const UsersPage: React.FC = () => {
         isOpen={Boolean(selectedUserForPassword)}
         onClose={() => setSelectedUserForPassword(null)}
         onSuccess={fetchUsers}
+      />
+
+      {/* Delete User Custom Modal */}
+      <ConfirmDeleteUserModal
+        user={selectedUserForDelete}
+        isOpen={Boolean(selectedUserForDelete)}
+        loading={deleteLoading}
+        onClose={() => setSelectedUserForDelete(null)}
+        onConfirm={confirmDeleteUser}
       />
     </div>
   );

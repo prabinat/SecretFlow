@@ -33,6 +33,7 @@ export const Dashboard: React.FC = () => {
   const [quickTtl, setQuickTtl] = useState(3600);
   const [quickCreating, setQuickCreating] = useState(false);
   const [quickResult, setQuickResult] = useState<SecretCreateResult | null>(null);
+  const [quickError, setQuickError] = useState<string | null>(null);
   const [quickCopied, setQuickCopied] = useState(false);
 
   const fetchStats = async () => {
@@ -58,6 +59,7 @@ export const Dashboard: React.FC = () => {
 
     setQuickCreating(true);
     setQuickResult(null);
+    setQuickError(null);
     try {
       const result = await api.createSecret({
         secret_content: quickPayload,
@@ -68,7 +70,7 @@ export const Dashboard: React.FC = () => {
       setQuickPayload('');
       fetchStats();
     } catch (err: any) {
-      alert(err.message || 'Failed to generate secret link');
+      setQuickError(err.message || 'Failed to generate secret link');
     } finally {
       setQuickCreating(false);
     }
