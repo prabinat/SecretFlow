@@ -1,4 +1,4 @@
-# SecretFlow - Self-Hosted One-Time Secret Engine
+# Secret Flow - Self-Hosted One-Time Secret Engine
 
 > Professional internal & client-facing single-use credential sharing portal with native AES-256-GCM encryption and automatic burn-on-read destruction.
 
@@ -6,14 +6,16 @@
 
 ## 🌟 Key Features
 
-- **100% Self-Hosted Engine**: No external third-party API dependencies or rate limits.
+- **100% Self-Hosted Engine**: Zero external third-party API dependencies or rate limits.
 - **Native AES-256 Cryptography**: Secret payloads are encrypted natively using AES-256 ciphers before database storage.
 - **Single-Use Delivery (`/s/:key`)**: Recipient link serves payload once and **immediately wipes ciphertext from database**.
+- **Passphrase Protection**: Optional explicit passphrases set by creators. Link status detection checks passphrase requirement *before* burning the secret.
 - **Integrated Password Generator**: Customizable length (8 to 64 chars) with toggles for uppercase, lowercase, numbers, and symbols.
-- **User Account Management**: Full CRUD controls with Add User, Edit Email, Delete User, and Reset Password actions.
+- **User Account Management**: Full CRUD controls with Add User, Edit Email, Delete User, and Reset Password actions via custom React modals (no browser alerts).
 - **Role-Based Access Control (RBAC)**: `Admin`, `Technician`, `Viewer` roles.
 - **Audit Logging**: Immutable security tracking for logins, secret creation, recipient retrieval, and manual burns.
 - **Yellow & Gold Theme**: Elegant, warm enterprise dashboard and login UI styling.
+- **Custom Branding & Marketing Badge**: Seamless pill badge (`Deployed by OpsSphereTech ↗`) linking to your website.
 
 ---
 
@@ -49,6 +51,22 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
+```
+
+---
+
+## 🚀 Quick Start Deployment (Docker Compose)
+
+```bash
+# 1. Clone repository
+git clone https://github.com/prabinat/SecretFlow.git
+cd SecretFlow
+
+# 2. Build and start containers in background
+docker compose up -d --build
+
+# 3. Access Portal
+# Web Dashboard: http://localhost:3080 (or your configured domain)
 ```
 
 ---
