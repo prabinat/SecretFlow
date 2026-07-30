@@ -24,11 +24,20 @@ class RateLimiter:
             self.requests[bucket_key] = valid_timestamps
 
             if len(valid_timestamps) >= max_requests:
-                retry_after = int(window_seconds - (now - valid_timestamps[0]))
+                retry_after = max(1, int(window_seconds - (now - valid_timestamps[0])))
+                
+                messages = {
+                    "login": f"Too many login attempts. For security reasons, please wait {retry_after} seconds before trying again.",
+                    "public_secret_info": f"Too many requests to access secret info. Please wait {retry_after} seconds.",
+                    "public_secret_reveal": f"Too many attempts to reveal secret. Please wait {retry_after} seconds before trying again.",
+                    "create_secret": f"Too many secret creation requests. Please wait {retry_after} seconds before creating another secret."
+                }
+                detail_msg = messages.get(key, f"Too many requests. Please wait {retry_after} seconds before retrying.")
+
                 raise HTTPException(
                     status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                    detail=f"Security Notice: Rate limit exceeded for action '{key}'. Please wait {retry_after} seconds before retrying.",
-                    headers={"Retry-After": str(max(1, retry_after))}
+                    detail=detail_msg,
+                    headers={"Retry-After": str(retry_after)}
                 )
 
             # Record current request timestamp
