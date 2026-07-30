@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { ChangePasswordModal } from './ChangePasswordModal';
 import { SecretFlowLogo } from './SecretFlowLogo';
+import { UserAvatar } from './UserAvatar';
 
 export const Sidebar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
@@ -121,12 +122,7 @@ export const Sidebar: React.FC = () => {
         <div className={`p-4 border-t ${isLight ? 'border-slate-200 bg-slate-50/80' : 'border-slate-800 bg-slate-950/50'}`}>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border ${isLight ? 'bg-white text-amber-700 border-slate-300 shadow-sm' : 'bg-slate-800 text-amber-400 border-slate-700'
-                  }`}
-              >
-                {user?.username.slice(0, 2).toUpperCase()}
-              </div>
+              <UserAvatar username={user?.username || 'User'} size="sm" />
               <div className="min-w-0">
                 <p className={`text-xs font-semibold truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>{user?.username}</p>
                 <span

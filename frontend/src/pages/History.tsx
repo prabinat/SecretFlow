@@ -18,6 +18,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { ReceiptModal } from '../components/ReceiptModal';
 import { ConfirmBurnModal } from '../components/ConfirmBurnModal';
+import { UserAvatar } from '../components/UserAvatar';
 
 export const HistoryPage: React.FC = () => {
   const [secrets, setSecrets] = useState<SecretMetadata[]>([]);
@@ -215,8 +216,9 @@ export const HistoryPage: React.FC = () => {
                     <td className="py-3.5 px-6 font-medium text-slate-600">
                       {new Date(item.created_at).toLocaleString()}
                     </td>
-                    <td className="py-3.5 px-6 font-semibold text-slate-900">
-                      {item.created_by_username}
+                    <td className="py-3.5 px-6 font-semibold text-slate-900 flex items-center gap-2">
+                      <UserAvatar username={item.created_by_username} size="xs" />
+                      <span>{item.created_by_username}</span>
                     </td>
                     <td className="py-3.5 px-6 text-slate-700 font-medium">
                       {item.secret_type}

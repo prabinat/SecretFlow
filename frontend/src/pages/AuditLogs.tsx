@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FileSpreadsheet, Search, RefreshCw, AlertCircle, ShieldCheck } from 'lucide-react';
 import { AuditLog } from '../types';
 import { api } from '../services/api';
+import { UserAvatar } from '../components/UserAvatar';
 
 export const AuditLogsPage: React.FC = () => {
   const [logs, setLogs] = useState<AuditLog[]>([]);
@@ -117,7 +118,10 @@ export const AuditLogsPage: React.FC = () => {
                         second: '2-digit'
                       })}
                     </td>
-                    <td className="py-3.5 px-6 font-bold text-slate-900">{log.username}</td>
+                    <td className="py-3.5 px-6 font-bold text-slate-900 flex items-center gap-2">
+                      <UserAvatar username={log.username} size="xs" />
+                      <span>{log.username}</span>
+                    </td>
                     <td className="py-3.5 px-6 font-semibold text-slate-800">{log.action}</td>
                     <td className="py-3.5 px-6 font-mono text-slate-600">{log.ip_address}</td>
                     <td className="py-3.5 px-6 font-mono text-slate-700">{log.object_target}</td>

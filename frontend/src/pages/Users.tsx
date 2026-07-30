@@ -5,6 +5,7 @@ import { api } from '../services/api';
 import { EditEmailModal } from '../components/EditEmailModal';
 import { ResetUserPasswordModal } from '../components/ResetUserPasswordModal';
 import { ConfirmDeleteUserModal } from '../components/ConfirmDeleteUserModal';
+import { UserAvatar } from '../components/UserAvatar';
 
 export const UsersPage: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -143,9 +144,7 @@ export const UsersPage: React.FC = () => {
               {users.map((u) => (
                 <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-3.5 px-6 font-bold text-slate-900 flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-slate-900 text-amber-400 font-bold flex items-center justify-center text-xs">
-                      {u.username.slice(0, 2).toUpperCase()}
-                    </div>
+                    <UserAvatar username={u.username} size="sm" />
                     <span>{u.username}</span>
                   </td>
                   <td className="py-3.5 px-6 text-slate-600 font-medium">
