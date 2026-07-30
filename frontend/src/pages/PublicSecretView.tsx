@@ -7,10 +7,8 @@ import {
   Copy,
   Check,
   Lock,
-  Flame,
-  AlertTriangle,
-  KeyRound,
-  ShieldAlert
+  ShieldAlert,
+  AlertCircle
 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -21,7 +19,7 @@ export const PublicSecretView: React.FC = () => {
   const [passphraseRequired, setPassphraseRequired] = useState(false);
   const [passphrase, setPassphrase] = useState('');
   const [secretContent, setSecretContent] = useState<string | null>(null);
-  const [secretType, setSecretType] = useState<string>('Credential Payload');
+  const [secretType, setSecretType] = useState<string>('Secure Payload');
   const [createdBy, setCreatedBy] = useState<string>('OpsSphere MSP');
   const [showSecret, setShowSecret] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -49,7 +47,7 @@ export const PublicSecretView: React.FC = () => {
         if (res.created_by) setCreatedBy(res.created_by);
       }
     } catch (err: any) {
-      setError(err.message || 'Secret link not found or has already been burned.');
+      setError(err.message || 'This secret link has expired or has already been retrieved and erased.');
     } finally {
       setLoading(false);
     }
@@ -71,16 +69,16 @@ export const PublicSecretView: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background Decorative Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-lg w-full relative z-10">
         {/* Header Branding */}
         <div className="text-center mb-8">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-sky-500/20 ring-1 ring-white/20 mb-3">
-            <ShieldAlert className="w-8 h-8" />
+            <ShieldCheck className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Secure One-Time Secret</h1>
-          <p className="text-xs text-slate-400 mt-1">Self-Hosted One-Time Credential Delivery</p>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Secure Secret Delivery</h1>
+          <p className="text-xs text-slate-400 mt-1">Single-Use Confidential Access</p>
         </div>
 
         {/* Card */}
@@ -88,15 +86,15 @@ export const PublicSecretView: React.FC = () => {
           {loading ? (
             <div className="py-12 text-center space-y-3">
               <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-slate-400 font-medium">Retrieving and decrypting payload...</p>
+              <p className="text-xs text-slate-400 font-medium">Decrypting payload securely...</p>
             </div>
           ) : error ? (
             <div className="py-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
-                <Flame className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-full bg-red-950/60 border border-red-800/80 text-red-400 flex items-center justify-center mx-auto">
+                <AlertCircle className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-white">Secret Unavailable</h3>
+                <h3 className="text-lg font-bold text-white">Link Unavailable</h3>
                 <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">{error}</p>
               </div>
             </div>
@@ -109,7 +107,7 @@ export const PublicSecretView: React.FC = () => {
                 </div>
                 <h3 className="text-lg font-bold text-white">Passphrase Required</h3>
                 <p className="text-xs text-slate-400">
-                  This payload is protected. Enter the passphrase provided by {createdBy}.
+                  This payload is passphrase-protected by {createdBy}.
                 </p>
               </div>
 
@@ -131,18 +129,21 @@ export const PublicSecretView: React.FC = () => {
                 type="submit"
                 className="w-full py-3 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-sky-500/25 transition-all duration-150 flex items-center justify-center gap-2"
               >
-                <KeyRound className="w-4 h-4" />
-                <span>Unlock & View Secret</span>
+                <Lock className="w-4 h-4" />
+                <span>Unlock &amp; View Payload</span>
               </button>
             </form>
           ) : secretContent ? (
             /* Revealed Secret Display */
             <div className="space-y-6">
-              {/* Burn Warning Banner */}
-              <div className="p-3.5 bg-amber-950/60 border border-amber-800/80 rounded-2xl flex items-start gap-3">
-                <Flame className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-amber-200 leading-relaxed">
-                  <span className="font-bold">This secret has been burned!</span> The payload has been permanently wiped from the server. Copy or save it now before closing this page.
+              {/* Single-Use Banner */}
+              <div className="p-4 bg-sky-950/40 border border-sky-800/60 rounded-2xl flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
+                <div className="text-xs text-sky-200 leading-relaxed">
+                  <span className="font-bold text-white">Single-Use Secure Delivery</span>
+                  <p className="text-slate-300 mt-0.5">
+                    For your security, this payload will be permanently erased once you leave or refresh this page. Please copy your credentials now.
+                  </p>
                 </div>
               </div>
 
@@ -187,10 +188,6 @@ export const PublicSecretView: React.FC = () => {
             </div>
           ) : null}
         </div>
-
-        <p className="text-center text-slate-600 text-xs mt-6">
-          Self-Hosted Zero-Knowledge Secret Engine • Burn-on-Read
-        </p>
       </div>
     </div>
   );

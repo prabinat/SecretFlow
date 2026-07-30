@@ -193,7 +193,7 @@ export const api = {
     return handleResponse<AppSettings>(res);
   },
 
-  async updateSettings(settingsData: Partial<AppSettings & { ots_api_key?: string }>): Promise<AppSettings> {
+  async updateSettings(settingsData: Partial<AppSettings>): Promise<AppSettings> {
     const res = await fetch(`${API_BASE}/settings`, {
       method: 'POST',
       headers: {

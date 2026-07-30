@@ -90,10 +90,6 @@ export interface AuditLog {
 }
 
 export interface AppSettings {
-  ots_region: string;
-  ots_api_url: string;
-  ots_email: string;
-  ots_api_key_configured: boolean;
   default_ttl: number;
   default_secret_type: string;
   app_name: string;

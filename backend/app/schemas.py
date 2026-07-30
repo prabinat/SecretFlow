@@ -125,19 +125,11 @@ class AuditLogResponse(BaseModel):
 
 # --- APP SETTINGS ---
 class SettingsResponse(BaseModel):
-    ots_region: str
-    ots_api_url: str
-    ots_email: str
-    ots_api_key_configured: bool
     default_ttl: int
     default_secret_type: str
     app_name: str
 
 class SettingsUpdateRequest(BaseModel):
-    ots_region: Optional[str] = None
-    ots_api_url: Optional[str] = None
-    ots_email: Optional[str] = None
-    ots_api_key: Optional[str] = None
     default_ttl: Optional[int] = None
     default_secret_type: Optional[str] = None
     app_name: Optional[str] = None

@@ -6,9 +6,6 @@ services:
     container_name: secure-secret-backend
     restart: always
     environment:
-      - OTS_EMAIL=${OTS_EMAIL:-technician@msp-domain.com}
-      - OTS_API_KEY=${OTS_API_KEY:-}
-      - OTS_API_URL=${OTS_API_URL:-https://eu.onetimesecret.com/api/v1}
       - DATABASE_URL=sqlite:////app/data/secret_portal.db
       - SECRET_KEY=${SECRET_KEY:-super-secret-jwt-key-2026-opsphere}
       - DEFAULT_TTL=${DEFAULT_TTL:-3600}
