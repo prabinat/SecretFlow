@@ -37,7 +37,7 @@ SECRET_KEY=your_custom_jwt_secret_key
 docker-compose up -d --build
 ```
 Access the application:
-- **Frontend Portal**: [http://localhost:8080](http://localhost:8080)
+- **Frontend Portal**: [http://localhost:3080](http://localhost:3080)
 - **Backend FastAPI Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
