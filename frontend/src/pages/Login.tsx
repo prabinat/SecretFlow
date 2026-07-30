@@ -4,6 +4,7 @@ import { ShieldAlert, Lock, User, AlertCircle, KeyRound, ExternalLink } from 'lu
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { SecretFlowLogo } from '../components/SecretFlowLogo';
+import { OpsSphereBanner } from '../components/OpsSphereBanner';
 
 export const Login: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -149,18 +150,8 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* OpsSphereTech Marketing Link */}
-          <div className="mt-8 pt-4 border-t border-slate-100 text-center">
-            <a
-              href="https://opsspheretech.in/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors group"
-            >
-              <span>Setup by OpsSphereTech</span>
-              <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-          </div>
+          {/* OpsSphereTech Marketing Banner */}
+          <OpsSphereBanner />
         </div>
       </div>
     </div>

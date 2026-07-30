@@ -13,6 +13,7 @@ import {
 import { api } from '../services/api';
 import { PublicSecretPayload } from '../types';
 import { SecretFlowLogo } from '../components/SecretFlowLogo';
+import { OpsSphereBanner } from '../components/OpsSphereBanner';
 
 export const PublicSecretView: React.FC = () => {
   const { key } = useParams<{ key: string }>();
@@ -210,20 +211,7 @@ export const PublicSecretView: React.FC = () => {
         )}
 
         {/* Public OpsSphereTech Marketing & Branding Banner */}
-        <div className="pt-5 border-t border-amber-100 text-center space-y-1.5">
-          <p className="text-[11px] font-medium text-slate-500">
-            Need a secure tool setup or IT infrastructure for your business?
-          </p>
-          <a
-            href="https://opsspheretech.in/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors group"
-          >
-            <span>Setup by OpsSphereTech</span>
-            <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </a>
-        </div>
+        <OpsSphereBanner />
       </div>
     </div>
   );
