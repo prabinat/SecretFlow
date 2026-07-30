@@ -180,7 +180,7 @@ export const CreateSecret: React.FC = () => {
                   }`}
                   style={{
                     WebkitTextSecurity: showMask ? 'disc' : 'none'
-                  }}
+                  } as React.CSSProperties}
                 />
               </div>
               <p className="text-[11px] text-slate-400">

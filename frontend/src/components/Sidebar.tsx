@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react_router_dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ShieldAlert,
   LayoutDashboard,
