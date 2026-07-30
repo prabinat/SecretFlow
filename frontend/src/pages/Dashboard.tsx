@@ -10,22 +10,14 @@ import {
   ExternalLink,
   RefreshCw,
   TrendingUp,
-  PieChart as PieIcon
+  ShieldCheck,
+  Sparkles,
+  Check
 } from 'lucide-react';
-import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  BarChart,
-  Bar,
-  Cell
-} from 'recharts';
 import { StatCard } from '../components/StatCard';
 import { ReceiptModal } from '../components/ReceiptModal';
-import { DashboardStats, SecretMetadata } from '../types';
+import { PasswordGenerator } from '../components/PasswordGenerator';
+import { DashboardStats, SecretMetadata, SecretCreateResult } from '../types';
 import { api } from '../services/api';
 
 export const Dashboard: React.FC = () => {
@@ -34,6 +26,14 @@ export const Dashboard: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [selectedSecret, setSelectedSecret] = useState<SecretMetadata | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  // Quick Create Secret State
+  const [quickPayload, setQuickPayload] = useState('');
+  const [quickCategory, setQuickCategory] = useState('Administrator Password');
+  const [quickTtl, setQuickTtl] = useState(3600);
+  const [quickCreating, setQuickCreating] = useState(false);
+  const [quickResult, setQuickResult] = useState<SecretCreateResult | null>(null);
+  const [quickCopied, setQuickCopied] = useState(false);
 
   const fetchStats = async () => {
     setLoading(true);
@@ -52,10 +52,40 @@ export const Dashboard: React.FC = () => {
     fetchStats();
   }, []);
 
+  const handleQuickSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickPayload.trim()) return;
+
+    setQuickCreating(true);
+    setQuickResult(null);
+    try {
+      const result = await api.createSecret({
+        secret_content: quickPayload,
+        secret_type: quickCategory,
+        ttl: quickTtl
+      });
+      setQuickResult(result);
+      setQuickPayload('');
+      fetchStats();
+    } catch (err: any) {
+      alert(err.message || 'Failed to generate quick link');
+    } finally {
+      setQuickCreating(false);
+    }
+  };
+
   const handleCopy = (shareUrl: string, key: string) => {
     navigator.clipboard.writeText(shareUrl);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
+  };
+
+  const handleQuickCopy = () => {
+    if (quickResult) {
+      navigator.clipboard.writeText(quickResult.share_url);
+      setQuickCopied(true);
+      setTimeout(() => setQuickCopied(false), 2000);
+    }
   };
 
   const formatTTL = (seconds: number) => {
@@ -67,14 +97,12 @@ export const Dashboard: React.FC = () => {
     return `${Math.round(seconds / 3600)} Hours`;
   };
 
-  const colors = ['#0284c7', '#0ea5e9', '#38bdf8', '#7dd3fc', '#bae6fd', '#e0f2fe'];
-
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="flex items-center gap-3 text-slate-500 font-medium">
           <RefreshCw className="w-5 h-5 animate-spin text-sky-600" />
-          <span>Loading Dashboard Metrics...</span>
+          <span>Loading Dashboard Workspace...</span>
         </div>
       </div>
     );
@@ -82,11 +110,13 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Top Banner Action */}
+      {/* Top Action Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Overview Dashboard</h2>
-          <p className="text-xs text-slate-500">Real-time status monitoring for one-time credential links</p>
+          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Security Workspace</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Self-hosted single-use credential generation &amp; status monitoring
+          </p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -95,15 +125,8 @@ export const Dashboard: React.FC = () => {
             className="px-3.5 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition-colors flex items-center gap-1.5 shadow-sm"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>Refresh Data</span>
+            <span>Refresh</span>
           </button>
-          <NavLink
-            to="/create"
-            className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-sky-600/20 transition-all flex items-center gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Generate New Secret</span>
-          </NavLink>
         </div>
       </div>
 
@@ -113,15 +136,8 @@ export const Dashboard: React.FC = () => {
         </div>
       )}
 
-      {/* 4 Metric Cards */}
+      {/* 4 Key Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <StatCard
-          title="Total Secrets Created"
-          value={stats?.total_secrets || 0}
-          icon={KeyRound}
-          colorTheme="blue"
-          subtitle="All time total generated"
-        />
         <StatCard
           title="Active Secrets"
           value={stats?.active_secrets || 0}
@@ -130,11 +146,11 @@ export const Dashboard: React.FC = () => {
           subtitle="Awaiting recipient retrieval"
         />
         <StatCard
-          title="Viewed Secrets"
+          title="Retrieved / Viewed"
           value={stats?.viewed_secrets || 0}
           icon={Eye}
           colorTheme="indigo"
-          subtitle="Successfully retrieved payload"
+          subtitle="Payload burned on read"
         />
         <StatCard
           title="Expired Secrets"
@@ -143,64 +159,122 @@ export const Dashboard: React.FC = () => {
           colorTheme="amber"
           subtitle="TTL lapsed or burned"
         />
+        <StatCard
+          title="Total Generated"
+          value={stats?.total_secrets || 0}
+          icon={KeyRound}
+          colorTheme="blue"
+          subtitle="All time total links created"
+        />
       </div>
 
-      {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Secrets Created Over Time (Area Chart) */}
-        <div className="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-sky-600" />
-              <h3 className="font-bold text-slate-800 text-sm">Secrets Created Over Time</h3>
+      {/* Side-by-Side Interactive Tools: Password Generator & Quick Secret Creator */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Password Generator Widget */}
+        <PasswordGenerator
+          onSelectPassword={(pwd) => {
+            setQuickPayload(pwd);
+          }}
+        />
+
+        {/* Quick One-Time Secret Form */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1">
+              <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="font-bold text-sm text-slate-900">Create One-Time Secret Link</h4>
+                <p className="text-[11px] text-slate-500">Encrypt payload with instant burn-on-read destruction</p>
+              </div>
             </div>
-            <span className="text-[11px] font-semibold text-slate-400">Last 7 Days</span>
-          </div>
 
-          <div className="h-64 w-full pt-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={stats?.time_series || []}>
-                <defs>
-                  <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0284c7" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#0284c7" stopOpacity={0.0}/>
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} allowDecimals={false} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                />
-                <Area type="monotone" dataKey="count" stroke="#0284c7" strokeWidth={2.5} fillOpacity={1} fill="url(#colorCount)" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+            {quickResult ? (
+              /* Success Result Box */
+              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3 mt-4">
+                <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Single-Use Link Generated!</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    readOnly
+                    value={quickResult.share_url}
+                    className="flex-1 px-3 py-2 bg-white border border-emerald-200 rounded-lg text-xs font-mono text-slate-800 truncate"
+                  />
+                  <button
+                    onClick={handleQuickCopy}
+                    className="px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition-colors shrink-0 flex items-center gap-1"
+                  >
+                    {quickCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{quickCopied ? 'Copied' : 'Copy Link'}</span>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuickResult(null)}
+                  className="text-xs text-sky-600 hover:underline font-medium"
+                >
+                  Create another secret link
+                </button>
+              </div>
+            ) : (
+              /* Input Form */
+              <form onSubmit={handleQuickSubmit} className="space-y-4 mt-4">
+                <div>
+                  <textarea
+                    required
+                    rows={3}
+                    value={quickPayload}
+                    onChange={(e) => setQuickPayload(e.target.value)}
+                    placeholder="Enter password or secret text to share..."
+                    className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 resize-none"
+                  />
+                </div>
 
-        {/* Expiration Distribution (Bar Chart) */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <PieIcon className="w-4 h-4 text-sky-600" />
-              <h3 className="font-bold text-slate-800 text-sm">Expiration Distribution</h3>
-            </div>
-          </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Category</label>
+                    <select
+                      value={quickCategory}
+                      onChange={(e) => setQuickCategory(e.target.value)}
+                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800"
+                    >
+                      <option value="Administrator Password">Administrator Password</option>
+                      <option value="VPN Credentials">VPN Credentials</option>
+                      <option value="API Token">API Token</option>
+                      <option value="Client Credential">Client Credential</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
 
-          <div className="h-64 w-full pt-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={stats?.expiration_dist || []}>
-                <XAxis dataKey="label" stroke="#94a3b8" fontSize={10} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={10} tickLine={false} allowDecimals={false} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                />
-                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-                  {(stats?.expiration_dist || []).map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Expiration</label>
+                    <select
+                      value={quickTtl}
+                      onChange={(e) => setQuickTtl(parseInt(e.target.value, 10))}
+                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800"
+                    >
+                      <option value={900}>15 Minutes</option>
+                      <option value={3600}>1 Hour</option>
+                      <option value={86400}>24 Hours</option>
+                      <option value={604800}>7 Days</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={quickCreating}
+                  className="w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>{quickCreating ? 'Generating Link...' : 'Generate One-Time Link'}</span>
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
@@ -208,7 +282,7 @@ export const Dashboard: React.FC = () => {
       {/* Recent Activity Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold text-slate-800 text-sm">Recent Activity</h3>
+          <h3 className="font-bold text-slate-800 text-sm">Recent Secret Activity</h3>
           <NavLink to="/history" className="text-xs font-semibold text-sky-600 hover:text-sky-700">
             View All History &rarr;
           </NavLink>
@@ -230,7 +304,7 @@ export const Dashboard: React.FC = () => {
               {!stats?.recent_activity || stats.recent_activity.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400">
-                    No recent secret creation activity recorded yet.
+                    No secret creation activity recorded yet.
                   </td>
                 </tr>
               ) : (
@@ -283,7 +357,7 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Status Modal */}
+      {/* Receipt Status Modal */}
       {selectedSecret && (
         <ReceiptModal secret={selectedSecret} onClose={() => setSelectedSecret(null)} />
       )}

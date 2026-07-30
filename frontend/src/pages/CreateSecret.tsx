@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { api } from '../services/api';
 import { SecretCreateResult } from '../types';
+import { PasswordGenerator } from '../components/PasswordGenerator';
 
 export const CreateSecret: React.FC = () => {
   const [secretContent, setSecretContent] = useState('');
@@ -24,6 +25,7 @@ export const CreateSecret: React.FC = () => {
   const [passphrase, setPassphrase] = useState('');
   const [recipientEmail, setRecipientEmail] = useState('');
   const [showMask, setShowMask] = useState(true);
+  const [showGenerator, setShowGenerator] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -158,15 +160,37 @@ export const CreateSecret: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Secret Content <span className="text-red-500">*</span>
                 </label>
-                <button
-                  type="button"
-                  onClick={() => setShowMask(!showMask)}
-                  className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 font-medium"
-                >
-                  {showMask ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  <span>{showMask ? 'Mask Content' : 'Unmask Content'}</span>
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowGenerator(!showGenerator)}
+                    className="text-xs text-sky-600 hover:text-sky-800 flex items-center gap-1 font-semibold"
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span>{showGenerator ? 'Hide Generator' : 'Password Generator'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowMask(!showMask)}
+                    className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 font-medium"
+                  >
+                    {showMask ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showMask ? 'Mask Content' : 'Unmask Content'}</span>
+                  </button>
+                </div>
               </div>
+
+              {showGenerator && (
+                <div className="mb-4 animate-in fade-in duration-150">
+                  <PasswordGenerator
+                    onSelectPassword={(pwd) => {
+                      setSecretContent(pwd);
+                      setShowGenerator(false);
+                    }}
+                  />
+                </div>
+              )}
 
               <div className="relative">
                 <textarea
@@ -183,9 +207,6 @@ export const CreateSecret: React.FC = () => {
                   } as React.CSSProperties}
                 />
               </div>
-              <p className="text-[11px] text-slate-400">
-                Payload will be transmitted directly over HTTPS to Onetime Secret and erased from client memory upon sending.
-              </p>
             </div>
 
             {/* Dropdowns & Options Grid */}
