@@ -5,7 +5,7 @@ from app import schemas, crud, security, auth, models
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
-@router.post("/login", response_model=schemas.Token)
+@router.post("/login")
 def login(login_req: schemas.LoginRequest, request: Request, db: Session = Depends(get_db)):
     user = crud.get_user_by_username(db, username=login_req.username)
     client_ip = request.client.host if request.client else "127.0.0.1"
@@ -50,15 +50,20 @@ def login(login_req: schemas.LoginRequest, request: Request, db: Session = Depen
         result="Success"
     )
 
+    user_resp = schemas.UserResponse.from_orm(user)
+    user_resp.is_default_password = security.verify_password("AdminPass123!", user.hashed_password)
+
     return {
         "access_token": access_token,
         "token_type": "bearer",
-        "user": user
+        "user": user_resp
     }
 
 @router.get("/me", response_model=schemas.UserResponse)
-def get_me(current_user: schemas.UserResponse = Depends(auth.get_current_user)):
-    return current_user
+def get_me(current_user: models.User = Depends(auth.get_current_user)):
+    user_resp = schemas.UserResponse.from_orm(current_user)
+    user_resp.is_default_password = security.verify_password("AdminPass123!", current_user.hashed_password)
+    return user_resp
 
 @router.post("/change-password")
 def change_password(

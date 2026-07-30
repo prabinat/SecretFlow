@@ -38,6 +38,7 @@ class UserResponse(BaseModel):
     email: str
     role: str
     is_active: bool
+    is_default_password: Optional[bool] = False
     created_at: datetime
 
     class Config:
