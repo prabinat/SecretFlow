@@ -16,7 +16,7 @@ services:
     volumes:
       - sqlite_data:/app/data
     ports:
-      - "8000:8000"
+      - "8088:8000"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
       interval: 30s

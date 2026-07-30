@@ -38,7 +38,7 @@ docker-compose up -d --build
 ```
 Access the application:
 - **Frontend Portal**: [http://localhost:3080](http://localhost:3080)
-- **Backend FastAPI Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Backend FastAPI Docs**: [http://localhost:8088/docs](http://localhost:8088/docs)
 
 ---
 
