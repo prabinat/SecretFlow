@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldAlert, Lock, User, AlertCircle, KeyRound } from 'lucide-react';
+import { ShieldAlert, Lock, User, AlertCircle, KeyRound, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 
@@ -34,28 +34,68 @@ export const Login: React.FC = () => {
     }
   };
 
-  const handleQuickLogin = (user: string, pass: string) => {
-    setUsername(user);
-    setPassword(pass);
-  };
-
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 lg:p-8">
       {/* Background Decorative Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-md w-full relative z-10">
-        {/* Logo Branding Header */}
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-sky-500/20 ring-1 ring-white/20 mb-3">
-            <ShieldAlert className="w-8 h-8" />
+      <div className="max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 relative z-10">
+        
+        {/* Left Side: Professional Graphic Hero Banner */}
+        <div className="relative hidden lg:flex flex-col justify-between p-10 bg-slate-950 border-r border-slate-800/80 overflow-hidden">
+          <div className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity" style={{ backgroundImage: "url('/security_hero.png')" }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+
+          {/* Top Logo */}
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 ring-1 ring-white/20">
+              <ShieldAlert className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="font-bold text-white text-lg leading-tight">Secure Secret</h2>
+              <p className="text-xs text-sky-400 font-semibold uppercase tracking-wider">Internal MSP Portal</p>
+            </div>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Secure Secret Portal</h1>
-          <p className="text-sm text-slate-400 mt-1">Internal MSP Management Layer for Onetime Secret</p>
+
+          {/* Middle Info Overlay */}
+          <div className="relative z-10 space-y-4 my-auto py-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold">
+              <ShieldCheck className="w-4 h-4 text-sky-400" />
+              <span>Zero-Knowledge Proxy Layer</span>
+            </div>
+
+            <h3 className="text-3xl font-extrabold text-white leading-tight tracking-tight">
+              Enterprise Secret & Credential Lifecycle Management
+            </h3>
+
+            <p className="text-sm text-slate-400 leading-relaxed max-w-md">
+              Securely generate, manage, and audit one-time credential links without storing unencrypted secrets or logging raw data payloads.
+            </p>
+          </div>
+
+          {/* Bottom Security Badge */}
+          <div className="relative z-10 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+            <span>HTTP Basic Auth Proxy</span>
+            <span>AES-256 JWT Sessions</span>
+          </div>
         </div>
 
-        {/* Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+        {/* Right Side: Clean Login Form */}
+        <div className="p-8 lg:p-12 flex flex-col justify-center bg-slate-900">
+          {/* Mobile Header Logo */}
+          <div className="text-center lg:hidden mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white mx-auto shadow-xl mb-3">
+              <ShieldAlert className="w-7 h-7" />
+            </div>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Secure Secret Portal</h1>
+            <p className="text-xs text-slate-400 mt-1">Internal MSP Management Layer</p>
+          </div>
+
+          <div className="mb-8">
+            <h2 className="text-2xl font-extrabold text-white tracking-tight">Sign In to Dashboard</h2>
+            <p className="text-xs text-slate-400 mt-1">Enter your internal technician credentials to proceed</p>
+          </div>
+
           {error && (
             <div className="mb-6 p-3.5 bg-red-950/60 border border-red-800/80 rounded-xl text-red-300 text-xs flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
@@ -65,7 +105,7 @@ export const Login: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Username
               </label>
               <div className="relative">
@@ -77,14 +117,14 @@ export const Login: React.FC = () => {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. Prabin"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
+                  placeholder="Enter username"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Password
               </label>
               <div className="relative">
@@ -97,7 +137,7 @@ export const Login: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
                 />
               </div>
             </div>
@@ -105,7 +145,7 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-sky-500/25 transition-all duration-150 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-sky-500/25 transition-all duration-150 disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <span>Authenticating...</span>
@@ -118,43 +158,10 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* Quick Demo Credentials Assistant */}
-          <div className="mt-8 pt-6 border-t border-slate-800">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">
-              Quick Technician Credentials
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('Prabin', 'AdminPass123!')}
-                className="p-2 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-left transition-colors"
-              >
-                <div className="text-[11px] font-bold text-white">Prabin</div>
-                <div className="text-[9px] text-sky-400 font-medium">Admin</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('Gilbert', 'TechPass123!')}
-                className="p-2 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-left transition-colors"
-              >
-                <div className="text-[11px] font-bold text-white">Gilbert</div>
-                <div className="text-[9px] text-emerald-400 font-medium">Technician</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('Ibrahim', 'ViewerPass123!')}
-                className="p-2 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-left transition-colors"
-              >
-                <div className="text-[11px] font-bold text-white">Ibrahim</div>
-                <div className="text-[9px] text-slate-400 font-medium">Viewer</div>
-              </button>
-            </div>
-          </div>
+          <p className="text-center text-slate-600 text-xs mt-8">
+            Zero-Knowledge API Proxy • OpsSphere Managed Portal
+          </p>
         </div>
-
-        <p className="text-center text-slate-600 text-xs mt-6">
-          Zero-Knowledge API Proxy • Encrypted Session JWT
-        </p>
       </div>
     </div>
   );

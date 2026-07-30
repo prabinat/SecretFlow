@@ -87,14 +87,37 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ secret, onClose }) =
               </div>
             </div>
 
-            <button
-              onClick={fetchReceipt}
-              disabled={loading}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span>Refresh</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {status !== 'Viewed' && (
+                <button
+                  onClick={async () => {
+                    setLoading(true);
+                    try {
+                      await api.markSecretViewed(secret.id);
+                      await fetchReceipt();
+                    } catch (err: any) {
+                      setError(err.message || 'Failed to mark viewed');
+                    } finally {
+                      setLoading(false);
+                    }
+                  }}
+                  disabled={loading}
+                  className="px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50"
+                  title="Manually confirm payload was retrieved"
+                >
+                  Mark Viewed
+                </button>
+              )}
+
+              <button
+                onClick={fetchReceipt}
+                disabled={loading}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+            </div>
           </div>
 
           {/* Details Table */}

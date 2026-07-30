@@ -134,17 +134,24 @@ def check_secret_status(
     )
 
     ots_state = receipt.get("state")
+    viewed_ts = receipt.get("viewed_at") or (receipt.get("raw", {}).get("viewed") if isinstance(receipt.get("raw"), dict) else None)
+    
     new_status = meta.status
     viewed_at = meta.viewed_at
 
-    if ots_state == "viewed":
+    # If state is viewed or raw viewed timestamp > 0
+    if ots_state in ("viewed", "received_and_viewed") or (viewed_ts and viewed_ts > 0):
         new_status = "Viewed"
         if not viewed_at:
-            viewed_at = datetime.now(timezone.utc)
+            if isinstance(viewed_ts, (int, float)) and viewed_ts > 0:
+                viewed_at = datetime.fromtimestamp(viewed_ts, timezone.utc).replace(tzinfo=None)
+            else:
+                viewed_at = datetime.now(timezone.utc).replace(tzinfo=None)
     elif ots_state in ("burned", "expired_or_not_found"):
-        new_status = "Expired"
+        if meta.status != "Viewed":
+            new_status = "Expired"
 
-    if new_status != meta.status:
+    if new_status != meta.status or viewed_at != meta.viewed_at:
         meta = crud.update_secret_status(db, meta, new_status, viewed_at=viewed_at)
 
     crud.log_audit_action(
@@ -166,6 +173,32 @@ def check_secret_status(
         viewed_at=meta.viewed_at,
         received=(meta.status == "Viewed")
     )
+
+@router.post("/{id}/mark-viewed", response_model=schemas.SecretMetadataResponse)
+def mark_secret_viewed(
+    id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.require_roles(["Admin", "Technician"]))
+):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    meta = crud.get_secret_metadata_by_id(db, id)
+    if not meta:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Secret record not found")
+
+    meta = crud.update_secret_status(db, meta, "Viewed", viewed_at=datetime.now(timezone.utc).replace(tzinfo=None))
+
+    crud.log_audit_action(
+        db=db,
+        username=current_user.username,
+        user_id=current_user.id,
+        action="Marked Secret Viewed",
+        ip_address=client_ip,
+        object_target=f"Secret Key: {meta.secret_key}",
+        result="Success"
+    )
+
+    return meta
 
 @router.delete("/{id}")
 def delete_secret(

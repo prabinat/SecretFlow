@@ -112,6 +112,14 @@ export const api = {
     return handleResponse<ReceiptData>(res);
   },
 
+  async markSecretViewed(id: number): Promise<SecretMetadata> {
+    const res = await fetch(`${API_BASE}/secrets/${id}/mark-viewed`, {
+      method: 'POST',
+      headers: { ...getAuthHeader() }
+    });
+    return handleResponse<SecretMetadata>(res);
+  },
+
   async deleteSecret(id: number): Promise<{ message: string }> {
     const res = await fetch(`${API_BASE}/secrets/${id}`, {
       method: 'DELETE',
