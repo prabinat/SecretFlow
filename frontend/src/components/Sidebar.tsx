@@ -66,18 +66,18 @@ export const Sidebar: React.FC = () => {
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
               <h1 className={`font-bold text-base leading-tight tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
                 Secure Secret
               </h1>
-              <p className="text-xs text-sky-600 font-semibold tracking-wider uppercase">MSP Portal</p>
+              <p className="text-xs text-amber-600 font-semibold tracking-wider uppercase">MSP Security Portal</p>
             </div>
           </div>
 
-          {/* Light / Dark Minimal Toggle */}
+          {/* Light / Dark Toggle */}
           <button
             onClick={toggleTheme}
             className={`p-1.5 rounded-lg border transition-colors ${
@@ -107,8 +107,8 @@ export const Sidebar: React.FC = () => {
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                     isActive
                       ? isLight
-                        ? 'bg-sky-50 text-sky-700 font-bold border-l-4 border-sky-600 shadow-sm'
-                        : 'bg-sky-500/10 text-sky-400 font-semibold border-l-4 border-sky-400 shadow-inner'
+                        ? 'bg-amber-50 text-amber-900 font-bold border-l-4 border-amber-500 shadow-sm'
+                        : 'bg-amber-500/10 text-amber-400 font-semibold border-l-4 border-amber-500 shadow-inner'
                       : isLight
                       ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                       : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
@@ -122,13 +122,13 @@ export const Sidebar: React.FC = () => {
           })}
         </nav>
 
-        {/* User Profile & Password Change Footer */}
+        {/* User Profile Footer */}
         <div className={`p-4 border-t ${isLight ? 'border-slate-200 bg-slate-50/80' : 'border-slate-800 bg-slate-950/50'}`}>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border ${
-                  isLight ? 'bg-white text-sky-700 border-slate-300 shadow-sm' : 'bg-slate-800 text-sky-400 border-slate-700'
+                  isLight ? 'bg-white text-amber-700 border-slate-300 shadow-sm' : 'bg-slate-800 text-amber-400 border-slate-700'
                 }`}
               >
                 {user?.username.slice(0, 2).toUpperCase()}
@@ -138,9 +138,9 @@ export const Sidebar: React.FC = () => {
                 <span
                   className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                     user?.role === 'Admin'
-                      ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                      ? 'bg-amber-100 text-amber-900 border border-amber-300'
                       : user?.role === 'Technician'
-                      ? 'bg-sky-100 text-sky-800 border border-sky-200'
+                      ? 'bg-yellow-100 text-yellow-900 border border-yellow-300'
                       : 'bg-slate-200 text-slate-800 border border-slate-300'
                   }`}
                 >

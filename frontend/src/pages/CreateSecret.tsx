@@ -81,9 +81,9 @@ export const CreateSecret: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Create One-Time Secret Link</h2>
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Create Secure Link</h2>
         <p className="text-xs text-slate-500 mt-0.5">
-          Generate an encrypted single-use link. Secret content is proxied to Onetime Secret and never saved locally.
+          Generate an encrypted single-use link for clients or internal technicians.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export const CreateSecret: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="text-2xl font-extrabold text-slate-900">Secret Created Successfully</h3>
+            <h3 className="text-2xl font-extrabold text-slate-900">Secure Link Created Successfully</h3>
             <p className="text-xs text-slate-500 mt-1">
               This link can only be viewed ONCE before permanent destruction.
             </p>
@@ -103,7 +103,7 @@ export const CreateSecret: React.FC = () => {
 
           {/* Secure Link Banner */}
           <div className="max-w-xl mx-auto p-4 bg-slate-900 text-white rounded-xl border border-slate-800 space-y-2 text-left">
-            <label className="text-[10px] font-bold text-sky-400 uppercase tracking-widest">
+            <label className="text-[10px] font-bold text-amber-400 uppercase tracking-widest">
               Secure Share Link
             </label>
             <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export const CreateSecret: React.FC = () => {
               />
               <button
                 onClick={handleCopy}
-                className="px-4 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shrink-0 shadow-md shadow-sky-600/30"
+                className="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shrink-0 shadow-md"
               >
                 <Copy className="w-4 h-4" />
                 <span>{copied ? 'Copied!' : 'Copy Link'}</span>
@@ -136,7 +136,7 @@ export const CreateSecret: React.FC = () => {
 
             <button
               onClick={resetForm}
-              className="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs rounded-xl shadow-md transition-colors inline-flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs rounded-xl shadow-md transition-colors inline-flex items-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Create Another Secret</span>
@@ -164,7 +164,7 @@ export const CreateSecret: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowGenerator(!showGenerator)}
-                    className="text-xs text-sky-600 hover:text-sky-800 flex items-center gap-1 font-semibold"
+                    className="text-xs text-amber-700 hover:text-amber-800 flex items-center gap-1 font-semibold"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     <span>{showGenerator ? 'Hide Generator' : 'Password Generator'}</span>
@@ -198,8 +198,8 @@ export const CreateSecret: React.FC = () => {
                   rows={5}
                   value={secretContent}
                   onChange={(e) => setSecretContent(e.target.value)}
-                  placeholder="Paste password, API key, certificate, or credential payload here..."
-                  className={`w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors ${
+                  placeholder="Paste password, API key, credential, or sensitive text here..."
+                  className={`w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors ${
                     showMask ? 'security-mask' : ''
                   }`}
                   style={{
@@ -219,7 +219,7 @@ export const CreateSecret: React.FC = () => {
                 <select
                   value={secretType}
                   onChange={(e) => setSecretType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                 >
                   <option value="Administrator Password">Administrator Password</option>
                   <option value="VPN Credentials">VPN Credentials</option>
@@ -238,7 +238,7 @@ export const CreateSecret: React.FC = () => {
                 <select
                   value={ttlOption}
                   onChange={(e) => setTtlOption(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                 >
                   <option value="900">15 Minutes (900s)</option>
                   <option value="3600">1 Hour (3600s)</option>
@@ -269,7 +269,7 @@ export const CreateSecret: React.FC = () => {
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-sky-600" />
+                  <Lock className="w-4 h-4 text-amber-600" />
                   <span className="text-xs font-bold text-slate-800">Require Passphrase</span>
                 </div>
 
@@ -280,7 +280,7 @@ export const CreateSecret: React.FC = () => {
                     onChange={(e) => setRequirePassphrase(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-600"></div>
+                  <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
                 </label>
               </div>
 
@@ -292,7 +292,7 @@ export const CreateSecret: React.FC = () => {
                     value={passphrase}
                     onChange={(e) => setPassphrase(e.target.value)}
                     placeholder="Enter explicit passphrase recipient must supply..."
-                    className="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-800 focus:outline-none focus:border-sky-500"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               )}
@@ -312,7 +312,7 @@ export const CreateSecret: React.FC = () => {
                   value={recipientEmail}
                   onChange={(e) => setRecipientEmail(e.target.value)}
                   placeholder="client@organization.com"
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -321,10 +321,10 @@ export const CreateSecret: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-sky-600/25 transition-all duration-150 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-amber-500/25 transition-all duration-150 disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? (
-                <span>Communicating with Onetime Secret...</span>
+                <span>Generating Link...</span>
               ) : (
                 <>
                   <ShieldCheck className="w-5 h-5" />

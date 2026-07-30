@@ -68,7 +68,7 @@ export const Dashboard: React.FC = () => {
       setQuickPayload('');
       fetchStats();
     } catch (err: any) {
-      alert(err.message || 'Failed to generate quick link');
+      alert(err.message || 'Failed to generate secret link');
     } finally {
       setQuickCreating(false);
     }
@@ -101,8 +101,8 @@ export const Dashboard: React.FC = () => {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="flex items-center gap-3 text-slate-500 font-medium">
-          <RefreshCw className="w-5 h-5 animate-spin text-sky-600" />
-          <span>Loading Dashboard Workspace...</span>
+          <RefreshCw className="w-5 h-5 animate-spin text-amber-600" />
+          <span>Loading Workspace...</span>
         </div>
       </div>
     );
@@ -115,7 +115,7 @@ export const Dashboard: React.FC = () => {
         <div>
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Security Workspace</h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Self-hosted single-use credential generation &amp; status monitoring
+            Single-use credential generation &amp; access status monitoring
           </p>
         </div>
 
@@ -136,10 +136,10 @@ export const Dashboard: React.FC = () => {
         </div>
       )}
 
-      {/* 4 Key Metric Cards */}
+      {/* 4 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
-          title="Active Secrets"
+          title="Active Links"
           value={stats?.active_secrets || 0}
           icon={CheckCircle2}
           colorTheme="emerald"
@@ -150,17 +150,17 @@ export const Dashboard: React.FC = () => {
           value={stats?.viewed_secrets || 0}
           icon={Eye}
           colorTheme="indigo"
-          subtitle="Payload burned on read"
+          subtitle="Payload erased on read"
         />
         <StatCard
-          title="Expired Secrets"
+          title="Expired Links"
           value={stats?.expired_secrets || 0}
           icon={Clock}
           colorTheme="amber"
-          subtitle="TTL lapsed or burned"
+          subtitle="Duration lapsed or burned"
         />
         <StatCard
-          title="Total Generated"
+          title="Total Links Created"
           value={stats?.total_secrets || 0}
           icon={KeyRound}
           colorTheme="blue"
@@ -181,12 +181,12 @@ export const Dashboard: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-1">
-              <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-slate-900">Create One-Time Secret Link</h4>
-                <p className="text-[11px] text-slate-500">Encrypt payload with instant burn-on-read destruction</p>
+                <h4 className="font-bold text-sm text-slate-900">Create Secure Link</h4>
+                <p className="text-[11px] text-slate-500">Encrypt payload with single-use delivery</p>
               </div>
             </div>
 
@@ -195,7 +195,7 @@ export const Dashboard: React.FC = () => {
               <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3 mt-4">
                 <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Single-Use Link Generated!</span>
+                  <span>Secure Link Generated!</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
@@ -215,7 +215,7 @@ export const Dashboard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQuickResult(null)}
-                  className="text-xs text-sky-600 hover:underline font-medium"
+                  className="text-xs text-amber-700 hover:underline font-medium"
                 >
                   Create another secret link
                 </button>
@@ -230,7 +230,7 @@ export const Dashboard: React.FC = () => {
                     value={quickPayload}
                     onChange={(e) => setQuickPayload(e.target.value)}
                     placeholder="Enter password or secret text to share..."
-                    className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 resize-none"
+                    className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none"
                   />
                 </div>
 
@@ -268,10 +268,10 @@ export const Dashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={quickCreating}
-                  className="w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <ShieldCheck className="w-4 h-4" />
-                  <span>{quickCreating ? 'Generating Link...' : 'Generate One-Time Link'}</span>
+                  <span>{quickCreating ? 'Generating Link...' : 'Generate Secure Link'}</span>
                 </button>
               </form>
             )}
@@ -282,8 +282,8 @@ export const Dashboard: React.FC = () => {
       {/* Recent Activity Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold text-slate-800 text-sm">Recent Secret Activity</h3>
-          <NavLink to="/history" className="text-xs font-semibold text-sky-600 hover:text-sky-700">
+          <h3 className="font-bold text-slate-800 text-sm">Recent Link Activity</h3>
+          <NavLink to="/history" className="text-xs font-semibold text-amber-700 hover:text-amber-800">
             View All History &rarr;
           </NavLink>
         </div>
@@ -343,7 +343,7 @@ export const Dashboard: React.FC = () => {
                       </button>
                       <button
                         onClick={() => setSelectedSecret(item)}
-                        className="px-2.5 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
+                        className="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 rounded font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
                       >
                         <Eye className="w-3 h-3" />
                         <span>View</span>

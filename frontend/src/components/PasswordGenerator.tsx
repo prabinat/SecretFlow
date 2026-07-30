@@ -64,7 +64,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
     <div className={`bg-slate-900 border border-slate-800 rounded-2xl p-5 text-white ${compact ? 'space-y-4' : 'space-y-5'}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
             <KeyRound className="w-4 h-4" />
           </div>
           <div>
@@ -76,7 +76,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
         <button
           type="button"
           onClick={generatePassword}
-          className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+          className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 transition-colors flex items-center gap-1.5 text-xs font-semibold"
           title="Generate New Password"
         >
           <RefreshCw className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
           type="text"
           readOnly
           value={generatedPassword}
-          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm font-mono text-emerald-400 tracking-wider truncate focus:outline-none"
+          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm font-mono text-amber-400 tracking-wider truncate focus:outline-none"
         />
         <div className="absolute right-2 flex items-center gap-1">
           <button
@@ -117,7 +117,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
             max={64}
             value={length}
             onChange={(e) => setLength(parseInt(e.target.value, 10))}
-            className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-500"
+            className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
           />
         </div>
 
@@ -127,7 +127,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
               type="checkbox"
               checked={useUppercase}
               onChange={(e) => setUseUppercase(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-0"
+              className="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0"
             />
             <span className="text-slate-300 font-medium">A-Z</span>
           </label>
@@ -137,7 +137,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
               type="checkbox"
               checked={useLowercase}
               onChange={(e) => setUseLowercase(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-0"
+              className="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0"
             />
             <span className="text-slate-300 font-medium">a-z</span>
           </label>
@@ -147,7 +147,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
               type="checkbox"
               checked={useNumbers}
               onChange={(e) => setUseNumbers(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-0"
+              className="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0"
             />
             <span className="text-slate-300 font-medium">0-9</span>
           </label>
@@ -157,7 +157,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
               type="checkbox"
               checked={useSymbols}
               onChange={(e) => setUseSymbols(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-0"
+              className="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0"
             />
             <span className="text-slate-300 font-medium">!@#$</span>
           </label>
@@ -168,7 +168,7 @@ export const PasswordGenerator: React.FC<PasswordGeneratorProps> = ({ onSelectPa
         <button
           type="button"
           onClick={handleUsePassword}
-          className="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md"
+          className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md"
         >
           <Sparkles className="w-4 h-4" />
           <span>Use This Password as Payload</span>

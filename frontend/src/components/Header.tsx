@@ -32,11 +32,11 @@ export const Header: React.FC<HeaderProps> = ({ title, subtitle }) => {
           <span>{currentTime}</span>
         </div>
 
-        {/* SOC Security Status Badge */}
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full text-xs font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Zero-Knowledge Proxy Active</span>
+        {/* Security Status Badge */}
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-full text-xs font-medium">
+          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+          <span>Encrypted Portal</span>
         </div>
       </div>
     </header>
