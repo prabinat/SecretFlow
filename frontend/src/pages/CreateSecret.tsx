@@ -297,9 +297,6 @@ export const CreateSecret: React.FC = () => {
                 </div>
               )}
             </div>
-
-            </div>
-
             {/* Submit Button */}
             <button
               type="submit"
