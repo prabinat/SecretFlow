@@ -6,7 +6,8 @@ import {
   ReceiptData,
   DashboardStats,
   AuditLog,
-  AppSettings
+  AppSettings,
+  PublicSecretPayload
 } from '../types';
 
 const API_BASE = '/api';
