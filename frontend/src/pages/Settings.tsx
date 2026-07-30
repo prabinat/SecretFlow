@@ -14,7 +14,7 @@ export const SettingsPage: React.FC = () => {
   // Form State
   const [defaultTtl, setDefaultTtl] = useState(3600);
   const [defaultSecretType, setDefaultSecretType] = useState('Administrator Password');
-  const [appName, setAppName] = useState('Secure Secret Portal');
+  const [appName, setAppName] = useState('Secret Flow Portal');
 
   const { isAdmin } = useAuth();
 

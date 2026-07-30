@@ -79,13 +79,13 @@ export const PublicSecretView: React.FC = () => {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-xl w-full bg-white border border-amber-200/80 rounded-3xl shadow-2xl shadow-amber-500/10 overflow-hidden p-6 sm:p-10 relative z-10 space-y-6">
-        
+
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-amber-500/20 ring-1 ring-white/20 mb-3">
             <ShieldAlert className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Secure Secret Portal</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Secret Flow Portal</h1>
           <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Secure Credential Delivery</p>
         </div>
 
@@ -104,7 +104,7 @@ export const PublicSecretView: React.FC = () => {
         ) : payload ? (
           /* Secret Display Box */
           <div className="space-y-6 animate-in fade-in zoom-in duration-200">
-            
+
             {/* Single-Use Warning Box */}
             <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -146,11 +146,10 @@ export const PublicSecretView: React.FC = () => {
             {/* Copy Action Button */}
             <button
               onClick={handleCopy}
-              className={`w-full py-3.5 font-bold text-sm rounded-xl transition-all duration-150 flex items-center justify-center gap-2 ${
-                copied
+              className={`w-full py-3.5 font-bold text-sm rounded-xl transition-all duration-150 flex items-center justify-center gap-2 ${copied
                   ? 'bg-emerald-600 text-white'
                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-lg shadow-amber-500/25'
-              }`}
+                }`}
             >
               {copied ? (
                 <>

@@ -14,7 +14,7 @@ const routeTitles: Record<string, { title: string; subtitle?: string }> = {
 
 export const Layout: React.FC = () => {
   const location = useLocation();
-  const currentRoute = routeTitles[location.pathname] || { title: 'Secure Secret Portal' };
+  const currentRoute = routeTitles[location.pathname] || { title: 'Secret Flow Portal' };
 
   return (
     <div className="min-h-screen bg-slate-100/70 flex">

@@ -2,7 +2,7 @@ import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    APP_NAME: str = "Secure Secret Portal"
+    APP_NAME: str = "Secret Flow Portal"
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./secret_portal.db")
     SECRET_KEY: str = os.getenv("SECRET_KEY", "super-secret-jwt-key-change-in-production-2026")
     ALGORITHM: str = "HS256"

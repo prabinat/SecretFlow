@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Users as UsersIcon, UserPlus, Shield, CheckCircle, XCircle, AlertCircle, RefreshCw, Trash2, Key, Mail } from 'lucide-react';
 import { User, UserRole } from '../types';
 import { api } from '../services/api';
+import { EditEmailModal } from '../components/EditEmailModal';
+import { ResetUserPasswordModal } from '../components/ResetUserPasswordModal';
 
 export const UsersPage: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -16,6 +18,10 @@ export const UsersPage: React.FC = () => {
   const [newRole, setNewRole] = useState<UserRole>('Technician');
   const [createLoading, setCreateLoading] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+
+  // Modals for Edit Email & Reset Password
+  const [selectedUserForEmail, setSelectedUserForEmail] = useState<User | null>(null);
+  const [selectedUserForPassword, setSelectedUserForPassword] = useState<User | null>(null);
 
   const fetchUsers = async () => {
     setLoading(true);
@@ -87,28 +93,6 @@ export const UsersPage: React.FC = () => {
     }
   };
 
-  const handleResetPassword = (user: User) => {
-    const newPwd = prompt(`Enter new password for '${user.username}':`);
-    if (newPwd && newPwd.length >= 6) {
-      api.updateUser(user.id, { password: newPwd })
-        .then(() => alert(`Password updated successfully for user ${user.username}`))
-        .catch((err) => alert(err.message || 'Failed to update password'));
-    } else if (newPwd !== null) {
-      alert('Password must be at least 6 characters long.');
-    }
-  };
-
-  const handleEditEmail = (user: User) => {
-    const newEmail = prompt(`Enter new email address for '${user.username}':`, user.email);
-    if (newEmail && newEmail.includes('@')) {
-      api.updateUser(user.id, { email: newEmail })
-        .then(() => alert(`Email updated for ${user.username}`))
-        .catch((err) => alert(err.message || 'Failed to update email'));
-    } else if (newEmail !== null) {
-      alert('Please enter a valid email address.');
-    }
-  };
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -163,7 +147,7 @@ export const UsersPage: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <span>{u.email}</span>
                       <button
-                        onClick={() => handleEditEmail(u)}
+                        onClick={() => setSelectedUserForEmail(u)}
                         className="text-slate-400 hover:text-amber-700 p-1"
                         title="Edit User Email"
                       >
@@ -198,7 +182,7 @@ export const UsersPage: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-6 text-right space-x-2">
                     <button
-                      onClick={() => handleResetPassword(u)}
+                      onClick={() => setSelectedUserForPassword(u)}
                       className="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 rounded font-semibold text-[11px] border border-amber-200 transition-colors"
                       title="Reset User Password"
                     >
@@ -321,6 +305,22 @@ export const UsersPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Edit Email Custom Modal */}
+      <EditEmailModal
+        user={selectedUserForEmail}
+        isOpen={Boolean(selectedUserForEmail)}
+        onClose={() => setSelectedUserForEmail(null)}
+        onSuccess={fetchUsers}
+      />
+
+      {/* Reset User Password Custom Modal */}
+      <ResetUserPasswordModal
+        user={selectedUserForPassword}
+        isOpen={Boolean(selectedUserForPassword)}
+        onClose={() => setSelectedUserForPassword(null)}
+        onSuccess={fetchUsers}
+      />
     </div>
   );
 };
