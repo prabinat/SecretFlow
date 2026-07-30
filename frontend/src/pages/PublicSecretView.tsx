@@ -41,7 +41,7 @@ export const PublicSecretView: React.FC = () => {
         setInfo(data);
       })
       .catch((err) => {
-        setError(err.message || 'Secret link not found or has already been burned.');
+        setError(err.message || 'Credential link not found or has already been viewed.');
       })
       .finally(() => {
         setLoading(false);
@@ -59,7 +59,7 @@ export const PublicSecretView: React.FC = () => {
       const data = await api.viewPublicSecret(key, passphrase || undefined);
       setPayload(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to retrieve secret payload.');
+      setError(err.message || 'Failed to retrieve credentials.');
     } finally {
       setFetchingPayload(false);
     }
@@ -82,17 +82,17 @@ export const PublicSecretView: React.FC = () => {
         
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-slate-950 mx-auto shadow-xl shadow-amber-500/20 ring-1 ring-white/20 mb-3">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-amber-500/20 ring-1 ring-white/20 mb-3">
             <ShieldAlert className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Secure Secret Portal</h1>
-          <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Single-Use Credential Delivery</p>
+          <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Secure Credential Delivery</p>
         </div>
 
         {loading ? (
           <div className="py-12 text-center space-y-4">
             <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-slate-500 font-medium">Checking secret link status...</p>
+            <p className="text-xs text-slate-500 font-medium">Checking link status...</p>
           </div>
         ) : error ? (
           /* Error State */
@@ -110,7 +110,7 @@ export const PublicSecretView: React.FC = () => {
               <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="text-xs text-amber-900 leading-relaxed font-medium">
                 <strong className="font-bold block text-slate-900 mb-0.5">Single-Use Delivery</strong>
-                For your security, this payload will be permanently erased once you leave or refresh this page. Please copy your credentials now.
+                This credential link has been accessed and permanently removed from our server. Please copy your information before closing or refreshing this page.
               </div>
             </div>
 
@@ -118,7 +118,7 @@ export const PublicSecretView: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Secret Content
+                  Secure Credentials
                 </label>
                 <button
                   type="button"
@@ -160,7 +160,7 @@ export const PublicSecretView: React.FC = () => {
               ) : (
                 <>
                   <Copy className="w-5 h-5" />
-                  <span>Copy Payload Credentials</span>
+                  <span>Copy Credentials</span>
                 </>
               )}
             </button>
@@ -171,8 +171,8 @@ export const PublicSecretView: React.FC = () => {
             <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="text-xs text-slate-700 leading-relaxed">
-                <strong className="font-bold text-slate-900 block mb-0.5">Single-Use Encrypted Link</strong>
-                This secret link can only be viewed ONCE before permanent destruction.
+                <strong className="font-bold text-slate-900 block mb-0.5">Single-Use Secure Link</strong>
+                This link will display your credentials once. After viewing, the link is permanently destroyed.
               </div>
             </div>
 
@@ -204,7 +204,7 @@ export const PublicSecretView: React.FC = () => {
                 className="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-amber-500/25 transition-all duration-150 flex items-center justify-center gap-2"
               >
                 <Eye className="w-5 h-5" />
-                <span>{fetchingPayload ? 'Decrypting Payload...' : 'View Secret Link'}</span>
+                <span>{fetchingPayload ? 'Retrieving Credentials...' : 'Reveal Credentials'}</span>
               </button>
             </form>
           </div>
