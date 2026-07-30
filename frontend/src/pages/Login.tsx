@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ShieldAlert, Lock, User, AlertCircle, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import { SecretFlowLogo } from '../components/SecretFlowLogo';
 
 export const Login: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -47,12 +48,10 @@ export const Login: React.FC = () => {
 
           {/* Top Logo */}
           <div className="relative z-10 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-lg">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
+            <SecretFlowLogo size="lg" />
             <div>
-              <h2 className="font-extrabold text-slate-950 text-lg leading-tight">Secret Flow</h2>
-              <p className="text-xs text-slate-900 font-bold uppercase tracking-wider">Internal Management Portal</p>
+              <h2 className="font-black text-slate-950 text-xl leading-tight">Secret Flow</h2>
+              <p className="text-[11px] text-slate-900 font-extrabold uppercase tracking-wider">Security Portal</p>
             </div>
           </div>
 

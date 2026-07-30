@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ChangePasswordModal } from './ChangePasswordModal';
+import { SecretFlowLogo } from './SecretFlowLogo';
 
 export const Sidebar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
@@ -64,14 +65,12 @@ export const Sidebar: React.FC = () => {
             }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
+            <SecretFlowLogo size="md" />
             <div>
-              <h1 className={`font-bold text-base leading-tight tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <h1 className={`font-black text-base leading-tight tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
                 Secret Flow
               </h1>
-              <p className="text-xs text-amber-600 font-semibold tracking-wider uppercase">MSP Security Portal</p>
+              <p className="text-[10px] text-amber-700 font-extrabold tracking-wider uppercase">Security Portal</p>
             </div>
           </div>
 

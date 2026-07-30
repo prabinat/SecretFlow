@@ -103,4 +103,7 @@ export interface AppSettings {
   default_ttl: number;
   default_secret_type: string;
   app_name: string;
+  public_branding_enabled?: boolean;
+  public_branding_text?: string;
+  public_branding_url?: string;
 }

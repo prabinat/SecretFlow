@@ -17,8 +17,8 @@ function getAuthHeader(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-async function handleResponse<T>(response: Response): Promise<T> {
-  if (response.status === 401) {
+async function handleResponse<T>(response: Response, isPublic: boolean = false): Promise<T> {
+  if (response.status === 401 && !isPublic) {
     localStorage.removeItem('ots_token');
     localStorage.removeItem('ots_user');
     window.location.href = '/login';
@@ -121,13 +121,13 @@ export const api = {
     created_at: string;
   }> {
     const res = await fetch(`${API_BASE}/public/s/${key}/info`);
-    return handleResponse(res);
+    return handleResponse(res, true);
   },
 
   async getPublicSecret(key: string, passphrase?: string): Promise<PublicSecretPayload> {
     const query = passphrase ? `?passphrase=${encodeURIComponent(passphrase)}` : '';
     const res = await fetch(`${API_BASE}/public/s/${key}${query}`);
-    return handleResponse<PublicSecretPayload>(res);
+    return handleResponse<PublicSecretPayload>(res, true);
   },
 
   async viewPublicSecret(key: string, passphrase?: string): Promise<PublicSecretPayload> {

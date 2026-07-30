@@ -128,8 +128,14 @@ class SettingsResponse(BaseModel):
     default_ttl: int
     default_secret_type: str
     app_name: str
+    public_branding_enabled: bool = True
+    public_branding_text: str = "Need to share passwords securely with clients or team members?"
+    public_branding_url: str = "/"
 
 class SettingsUpdateRequest(BaseModel):
     default_ttl: Optional[int] = None
     default_secret_type: Optional[str] = None
     app_name: Optional[str] = None
+    public_branding_enabled: Optional[bool] = None
+    public_branding_text: Optional[str] = None
+    public_branding_url: Optional[str] = None

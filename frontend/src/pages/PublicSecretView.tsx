@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { api } from '../services/api';
 import { PublicSecretPayload } from '../types';
+import { SecretFlowLogo } from '../components/SecretFlowLogo';
 
 export const PublicSecretView: React.FC = () => {
   const { key } = useParams<{ key: string }>();
@@ -82,10 +83,8 @@ export const PublicSecretView: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 flex items-center justify-center text-white mx-auto shadow-xl shadow-amber-500/20 ring-1 ring-white/20 mb-3">
-            <ShieldAlert className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Secret Flow Portal</h1>
+          <SecretFlowLogo size="lg" className="mx-auto mb-3" />
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Secret Flow</h1>
           <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Secure Credential Delivery</p>
         </div>
 
@@ -207,7 +206,22 @@ export const PublicSecretView: React.FC = () => {
               </button>
             </form>
           </div>
-        )}
+        {/* Public Marketing & Branding Banner */}
+        <div className="pt-4 border-t border-slate-100 text-center space-y-1.5">
+          <p className="text-xs font-black text-slate-900">Secret Flow</p>
+          <p className="text-[11px] text-slate-500">
+            Need to share passwords or credentials securely with clients or team members?
+          </p>
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors"
+          >
+            <span>Create Your Own Secure Link</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
       </div>
     </div>
   );
