@@ -89,6 +89,16 @@ export interface AuditLog {
   details?: string;
 }
 
+export interface PublicSecretPayload {
+  passphrase_required?: boolean;
+  secret_content?: string;
+  secret_type?: string;
+  created_by?: string;
+  created_at?: string;
+  viewed_at?: string;
+  status?: SecretStatus;
+}
+
 export interface AppSettings {
   default_ttl: number;
   default_secret_type: string;

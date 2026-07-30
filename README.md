@@ -17,29 +17,29 @@
 
 ---
 
-## 🌐 DNS & Domain Setup Guide (`secretflow.opsspheretech.in`)
+## 🌐 DNS & Domain Setup Guide (`secretflow.yourdomain.com`)
 
-To route your domain to your Raspberry Pi / Docker container:
+To route your custom domain to your server / Docker container:
 
 ### 1. DNS Record Configuration (Cloudflare / Namecheap / Route 53)
 Add an **A Record** pointing to your server's public IP address:
 
 | Type | Host / Name | Value / Target | Proxy Status | TTL |
 |---|---|---|---|---|
-| **A** | `secretflow` | `YOUR_PI_PUBLIC_IP` | Proxied (Orange Cloud) | Auto |
+| **A** | `secretflow` | `YOUR_PUBLIC_IP` | Proxied (Orange Cloud) | Auto |
 
 ---
 
 ### 2. Reverse Proxy Setup (Cloudflare Tunnel / NGINX)
 
 #### Option A: Port Forwarding / Cloudflare Tunnel
-- Route incoming HTTPS requests (`443`) for `secretflow.opsspheretech.in` to internal port **`3080`** (Frontend web server container).
+- Route incoming HTTPS requests (`443`) for `secretflow.yourdomain.com` to internal port **`3080`** (Frontend web server container).
 
 #### Option B: NGINX Reverse Proxy (`/etc/nginx/sites-available/secretflow`)
 ```nginx
 server {
     listen 80;
-    server_name secretflow.opsspheretech.in;
+    server_name secretflow.yourdomain.com;
 
     location / {
         proxy_pass http://127.0.0.1:3080;

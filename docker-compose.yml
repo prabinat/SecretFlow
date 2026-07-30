@@ -7,7 +7,7 @@ services:
     restart: always
     environment:
       - DATABASE_URL=sqlite:////app/data/secret_portal.db
-      - SECRET_KEY=${SECRET_KEY:-super-secret-jwt-key-2026-opsphere}
+      - SECRET_KEY=${SECRET_KEY:-super-secret-jwt-key-2026-secretflow}
       - DEFAULT_TTL=${DEFAULT_TTL:-3600}
       - DEFAULT_SECRET_TYPE=${DEFAULT_SECRET_TYPE:-Administrator Password}
     volumes:
