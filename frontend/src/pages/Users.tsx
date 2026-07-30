@@ -151,7 +151,23 @@ export const UsersPage: React.FC = () => {
                   <td className="py-3.5 px-6 text-slate-500">
                     {new Date(u.created_at).toLocaleDateString()}
                   </td>
-                  <td className="py-3.5 px-6 text-right">
+                  <td className="py-3.5 px-6 text-right space-x-2">
+                    <button
+                      onClick={() => {
+                        const newPwd = prompt(`Enter new password for user '${u.username}':`);
+                        if (newPwd && newPwd.length >= 6) {
+                          api.updateUser(u.id, { password: newPwd })
+                            .then(() => alert(`Password updated for ${u.username}`))
+                            .catch((err) => alert(err.message || 'Failed to update password'));
+                        } else if (newPwd !== null) {
+                          alert('Password must be at least 6 characters.');
+                        }
+                      }}
+                      className="px-2.5 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded font-semibold text-[11px] border border-sky-200 transition-colors"
+                    >
+                      Reset Password
+                    </button>
+
                     <button
                       onClick={() => toggleUserActive(u)}
                       className={`px-3 py-1 rounded font-semibold text-[11px] transition-colors ${

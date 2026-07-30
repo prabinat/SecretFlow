@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ShieldAlert,
@@ -9,13 +9,30 @@ import {
   FileSpreadsheet,
   Settings as SettingsIcon,
   LogOut,
-  UserCheck
+  Sun,
+  Moon,
+  Key
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ChangePasswordModal } from './ChangePasswordModal';
 
 export const Sidebar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    return (localStorage.getItem('portal_theme') as 'light' | 'dark') || 'light';
+  });
+
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('portal_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const handleLogout = () => {
     logout();
@@ -31,76 +48,138 @@ export const Sidebar: React.FC = () => {
     { label: 'Settings', path: '/settings', icon: SettingsIcon },
   ];
 
+  const isLight = theme === 'light';
+
   return (
-    <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col h-screen fixed left-0 top-0 z-30 border-r border-slate-800 shadow-xl">
-      {/* Brand Header */}
-      <div className="p-5 border-b border-slate-800/80 flex items-center gap-3 bg-slate-950/40">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 ring-1 ring-white/20">
-          <ShieldAlert className="w-6 h-6" />
-        </div>
-        <div>
-          <h1 className="font-bold text-white text-base leading-tight tracking-wide">Secure Secret</h1>
-          <p className="text-xs text-sky-400 font-medium tracking-wider uppercase">Internal MSP Portal</p>
-        </div>
-      </div>
-
-      {/* Navigation Links */}
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-        <div className="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-          Management
-        </div>
-        {navItems.map((item) => {
-          if (item.adminOnly && !isAdmin) return null;
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
-                  isActive
-                    ? 'bg-sky-500/10 text-sky-400 border-l-4 border-sky-400 font-semibold shadow-inner'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
-                }`
-              }
-            >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span>{item.label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
-
-      {/* User Footer Profile */}
-      <div className="p-4 border-t border-slate-800 bg-slate-950/50">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-slate-800 text-sky-400 flex items-center justify-center font-bold text-xs border border-slate-700">
-              {user?.username.slice(0, 2).toUpperCase()}
+    <>
+      <aside
+        className={`w-64 flex flex-col h-screen fixed left-0 top-0 z-30 transition-colors duration-200 ${
+          isLight
+            ? 'bg-white text-slate-700 border-r border-slate-200 shadow-sm'
+            : 'bg-slate-900 text-slate-300 border-r border-slate-800 shadow-xl'
+        }`}
+      >
+        {/* Brand Header */}
+        <div
+          className={`p-5 border-b flex items-center justify-between ${
+            isLight ? 'border-slate-100 bg-slate-50/60' : 'border-slate-800/80 bg-slate-950/40'
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+              <ShieldAlert className="w-6 h-6" />
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.username}</p>
-              <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                user?.role === 'Admin' 
-                  ? 'bg-purple-950 text-purple-300 border border-purple-800' 
-                  : user?.role === 'Technician'
-                  ? 'bg-sky-950 text-sky-300 border border-sky-800'
-                  : 'bg-slate-800 text-slate-300 border border-slate-700'
-              }`}>
-                {user?.role}
-              </span>
+            <div>
+              <h1 className={`font-bold text-base leading-tight tracking-wide ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                Secure Secret
+              </h1>
+              <p className="text-xs text-sky-600 font-semibold tracking-wider uppercase">MSP Portal</p>
             </div>
           </div>
 
+          {/* Light / Dark Minimal Toggle */}
           <button
-            onClick={handleLogout}
-            title="Log Out"
-            className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-colors"
+            onClick={toggleTheme}
+            className={`p-1.5 rounded-lg border transition-colors ${
+              isLight
+                ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+            }`}
+            title={`Switch to ${isLight ? 'Dark Slate' : 'Light Minimal'} Theme`}
           >
-            <LogOut className="w-4 h-4" />
+            {isLight ? <Moon className="w-4 h-4 text-slate-600" /> : <Sun className="w-4 h-4 text-amber-400" />}
           </button>
         </div>
-      </div>
-    </aside>
+
+        {/* Navigation Links */}
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          <div className={`px-3 py-2 text-[10px] font-bold uppercase tracking-widest ${isLight ? 'text-slate-400' : 'text-slate-500'}`}>
+            Management
+          </div>
+          {navItems.map((item) => {
+            if (item.adminOnly && !isAdmin) return null;
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                    isActive
+                      ? isLight
+                        ? 'bg-sky-50 text-sky-700 font-bold border-l-4 border-sky-600 shadow-sm'
+                        : 'bg-sky-500/10 text-sky-400 font-semibold border-l-4 border-sky-400 shadow-inner'
+                      : isLight
+                      ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+                  }`
+                }
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        {/* User Profile & Password Change Footer */}
+        <div className={`p-4 border-t ${isLight ? 'border-slate-200 bg-slate-50/80' : 'border-slate-800 bg-slate-950/50'}`}>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border ${
+                  isLight ? 'bg-white text-sky-700 border-slate-300 shadow-sm' : 'bg-slate-800 text-sky-400 border-slate-700'
+                }`}
+              >
+                {user?.username.slice(0, 2).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className={`text-xs font-semibold truncate ${isLight ? 'text-slate-900' : 'text-white'}`}>{user?.username}</p>
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                    user?.role === 'Admin'
+                      ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                      : user?.role === 'Technician'
+                      ? 'bg-sky-100 text-sky-800 border border-sky-200'
+                      : 'bg-slate-200 text-slate-800 border border-slate-300'
+                  }`}
+                >
+                  {user?.role}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setShowPasswordModal(true)}
+                title="Change Password"
+                className={`p-1.5 rounded-lg border transition-colors ${
+                  isLight
+                    ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200 border-slate-200 bg-white'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800 border-slate-700'
+                }`}
+              >
+                <Key className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                onClick={handleLogout}
+                title="Log Out"
+                className={`p-1.5 rounded-lg border transition-colors ${
+                  isLight
+                    ? 'text-slate-600 hover:text-red-600 hover:bg-red-50 border-slate-200 bg-white'
+                    : 'text-slate-400 hover:text-red-400 hover:bg-slate-800 border-slate-700'
+                }`}
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Password Change Modal */}
+      <ChangePasswordModal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)} />
+    </>
   );
 };

@@ -4,8 +4,15 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, desc, or_, and_
 from app import models, schemas, security
 
+def make_naive(dt: Optional[datetime]) -> Optional[datetime]:
+    if dt is None:
+        return None
+    if dt.tzinfo is not None:
+        return dt.replace(tzinfo=None)
+    return dt
+
 def utc_now():
-    return datetime.now(timezone.utc)
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 # --- AUDIT LOGGING ---
 def log_audit_action(
@@ -184,9 +191,10 @@ def search_secrets(
 
     secrets = query.order_by(desc(models.SecretMetadata.created_at)).offset(skip).limit(limit).all()
 
-    # Check and update expired status dynamically
+    # Check and update expired status dynamically with safe naive comparison
     for s in secrets:
-        if s.status == "Active" and s.expiration_time and s.expiration_time < now:
+        s_exp = make_naive(s.expiration_time)
+        if s.status == "Active" and s_exp and s_exp < now:
             s.status = "Expired"
             db.add(s)
     db.commit()
@@ -196,7 +204,7 @@ def search_secrets(
 def update_secret_status(db: Session, secret: models.SecretMetadata, new_status: str, viewed_at: Optional[datetime] = None) -> models.SecretMetadata:
     secret.status = new_status
     if viewed_at:
-        secret.viewed_at = viewed_at
+        secret.viewed_at = make_naive(viewed_at)
     db.commit()
     db.refresh(secret)
     return secret
@@ -210,14 +218,13 @@ def get_dashboard_stats(db: Session) -> Dict[str, Any]:
     now = utc_now()
     
     # Auto-expire active secrets past expiration_time
-    expired_active = db.query(models.SecretMetadata).filter(
-        models.SecretMetadata.status == "Active",
-        models.SecretMetadata.expiration_time < now
-    ).all()
-    for s in expired_active:
-        s.status = "Expired"
-    if expired_active:
-        db.commit()
+    all_active = db.query(models.SecretMetadata).filter(models.SecretMetadata.status == "Active").all()
+    for s in all_active:
+        s_exp = make_naive(s.expiration_time)
+        if s_exp and s_exp < now:
+            s.status = "Expired"
+            db.add(s)
+    db.commit()
 
     total = db.query(models.SecretMetadata).count()
     active = db.query(models.SecretMetadata).filter(models.SecretMetadata.status == "Active").count()

@@ -59,3 +59,43 @@ def login(login_req: schemas.LoginRequest, request: Request, db: Session = Depen
 @router.get("/me", response_model=schemas.UserResponse)
 def get_me(current_user: schemas.UserResponse = Depends(auth.get_current_user)):
     return current_user
+
+@router.post("/change-password")
+def change_password(
+    payload: schemas.ChangePasswordRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+
+    if not security.verify_password(payload.current_password, current_user.hashed_password):
+        crud.log_audit_action(
+            db=db,
+            username=current_user.username,
+            user_id=current_user.id,
+            action="Changed Password",
+            ip_address=client_ip,
+            object_target=f"User: {current_user.username}",
+            result="Failed",
+            details="Invalid current password provided"
+        )
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Current password is incorrect"
+        )
+
+    current_user.hashed_password = security.get_password_hash(payload.new_password)
+    db.commit()
+
+    crud.log_audit_action(
+        db=db,
+        username=current_user.username,
+        user_id=current_user.id,
+        action="Changed Password",
+        ip_address=client_ip,
+        object_target=f"User: {current_user.username}",
+        result="Success"
+    )
+
+    return {"message": "Password updated successfully"}

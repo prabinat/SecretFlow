@@ -43,6 +43,18 @@ export const api = {
     return handleResponse<{ access_token: string; user: User }>(res);
   },
 
+  async changePassword(currentPassword: string, newPassword: string): Promise<{ message: string }> {
+    const res = await fetch(`${API_BASE}/auth/change-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader()
+      },
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword })
+    });
+    return handleResponse<{ message: string }>(res);
+  },
+
   async getMe(): Promise<User> {
     const res = await fetch(`${API_BASE}/auth/me`, {
       headers: { ...getAuthHeader() }
