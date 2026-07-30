@@ -24,8 +24,8 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({ username, size = 'md', c
     lg: 'w-6 h-6'
   }[size];
 
-  // Illustrated character avatar seed generated deterministically from username
-  const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(username || 'User')}&backgroundColor=fef3c7,f59e0b,fbbf24`;
+  // DiceBear Adventurer style vector avatar set
+  const avatarUrl = `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(username || 'User')}&backgroundColor=fef3c7,f59e0b,fbbf24`;
 
   return (
     <div className={`relative flex items-center justify-center shrink-0 rounded-xl overflow-hidden bg-amber-50 border border-amber-300 shadow-sm ${sizeClasses} ${className}`}>
