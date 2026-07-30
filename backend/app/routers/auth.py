@@ -1,0 +1,61 @@
+from fastapi import APIRouter, Depends, HTTPException, status, Request
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app import schemas, crud, security, auth
+
+router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+@router.post("/login", response_model=schemas.Token)
+def login(login_req: schemas.LoginRequest, request: Request, db: Session = Depends(get_db)):
+    user = crud.get_user_by_username(db, username=login_req.username)
+    client_ip = request.client.host if request.client else "127.0.0.1"
+
+    if not user or not security.verify_password(login_req.password, user.hashed_password):
+        crud.log_audit_action(
+            db,
+            username=login_req.username,
+            action="User Login",
+            ip_address=client_ip,
+            object_target=f"User: {login_req.username}",
+            result="Failed",
+            details="Invalid username or password"
+        )
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    if not user.is_active:
+        crud.log_audit_action(
+            db,
+            username=user.username,
+            action="User Login",
+            ip_address=client_ip,
+            object_target=f"User: {user.username}",
+            result="Denied",
+            details="User account is deactivated"
+        )
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
+
+    access_token = security.create_access_token(data={"sub": user.username, "role": user.role})
+
+    crud.log_audit_action(
+        db,
+        username=user.username,
+        user_id=user.id,
+        action="User Login",
+        ip_address=client_ip,
+        object_target=f"User: {user.username}",
+        result="Success"
+    )
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": user
+    }
+
+@router.get("/me", response_model=schemas.UserResponse)
+def get_me(current_user: schemas.UserResponse = Depends(auth.get_current_user)):
+    return current_user

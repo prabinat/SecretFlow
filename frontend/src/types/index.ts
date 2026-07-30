@@ -1,0 +1,100 @@
+export type UserRole = 'Admin' | 'Technician' | 'Viewer';
+
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+  role: UserRole;
+  is_active: boolean;
+  created_at: string;
+}
+
+export type SecretStatus = 'Active' | 'Viewed' | 'Expired' | 'Failed';
+
+export interface SecretMetadata {
+  id: number;
+  secret_key: string;
+  metadata_key?: string;
+  created_by_username: string;
+  secret_type: string;
+  ttl_seconds: number;
+  expiration_time: string;
+  share_url: string;
+  recipient_email?: string;
+  has_passphrase: boolean;
+  status: SecretStatus;
+  created_at: string;
+  viewed_at?: string;
+}
+
+export interface SecretCreatePayload {
+  secret_content: string;
+  secret_type: string;
+  ttl: number;
+  passphrase?: string;
+  recipient_email?: string;
+}
+
+export interface SecretCreateResult {
+  id: number;
+  secret_key: string;
+  share_url: string;
+  secret_type: string;
+  ttl_seconds: number;
+  expiration_time: string;
+  recipient_email?: string;
+  status: SecretStatus;
+  created_at: string;
+  message?: string;
+}
+
+export interface ReceiptData {
+  secret_key: string;
+  status: SecretStatus;
+  created_at?: string;
+  expiration_time?: string;
+  viewed_at?: string;
+  received: boolean;
+}
+
+export interface TimeSeriesData {
+  date: string;
+  count: number;
+}
+
+export interface ExpirationDistData {
+  label: string;
+  count: number;
+}
+
+export interface DashboardStats {
+  total_secrets: number;
+  active_secrets: number;
+  viewed_secrets: number;
+  expired_secrets: number;
+  time_series: TimeSeriesData[];
+  expiration_dist: ExpirationDistData[];
+  recent_activity: SecretMetadata[];
+}
+
+export interface AuditLog {
+  id: number;
+  username: string;
+  user_id?: number;
+  action: string;
+  timestamp: string;
+  ip_address: string;
+  object_target: string;
+  result: 'Success' | 'Failed' | 'Denied';
+  details?: string;
+}
+
+export interface AppSettings {
+  ots_region: string;
+  ots_api_url: string;
+  ots_email: string;
+  ots_api_key_configured: boolean;
+  default_ttl: number;
+  default_secret_type: string;
+  app_name: string;
+}
