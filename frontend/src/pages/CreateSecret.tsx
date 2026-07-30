@@ -199,7 +199,7 @@ export const CreateSecret: React.FC = () => {
                   value={secretContent}
                   onChange={(e) => setSecretContent(e.target.value)}
                   placeholder="Paste password, API key, credential, or sensitive text here..."
-                  className={`w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors ${
+                  className={`w-full p-4 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors ${
                     showMask ? 'security-mask' : ''
                   }`}
                   style={{

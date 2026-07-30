@@ -230,7 +230,7 @@ export const Dashboard: React.FC = () => {
                     value={quickPayload}
                     onChange={(e) => setQuickPayload(e.target.value)}
                     placeholder="Enter password or secret text to share..."
-                    className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none"
+                    className="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white resize-none"
                   />
                 </div>
 
