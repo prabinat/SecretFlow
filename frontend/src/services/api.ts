@@ -112,8 +112,8 @@ export const api = {
     return handleResponse<ReceiptData>(res);
   },
 
-  async markSecretViewed(id: number): Promise<SecretMetadata> {
-    const res = await fetch(`${API_BASE}/secrets/${id}/mark-viewed`, {
+  async burnSecret(id: number): Promise<SecretMetadata> {
+    const res = await fetch(`${API_BASE}/secrets/${id}/burn`, {
       method: 'POST',
       headers: { ...getAuthHeader() }
     });

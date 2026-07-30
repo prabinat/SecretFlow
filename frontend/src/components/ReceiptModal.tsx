@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, Clock, Eye, AlertCircle, Copy, ExternalLink, RefreshCw } from 'lucide-react';
+import { X, CheckCircle2, Clock, Eye, AlertCircle, Copy, ExternalLink, RefreshCw, Flame } from 'lucide-react';
 import { SecretMetadata, ReceiptData } from '../types';
 import { api } from '../services/api';
 
@@ -88,24 +88,27 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ secret, onClose }) =
             </div>
 
             <div className="flex items-center gap-2">
-              {status !== 'Viewed' && (
+              {status === 'Active' && (
                 <button
                   onClick={async () => {
-                    setLoading(true);
-                    try {
-                      await api.markSecretViewed(secret.id);
-                      await fetchReceipt();
-                    } catch (err: any) {
-                      setError(err.message || 'Failed to mark viewed');
-                    } finally {
-                      setLoading(false);
+                    if (window.confirm('Are you sure you want to burn this secret payload immediately?')) {
+                      setLoading(true);
+                      try {
+                        await api.burnSecret(secret.id);
+                        await fetchReceipt();
+                      } catch (err: any) {
+                        setError(err.message || 'Failed to burn secret');
+                      } finally {
+                        setLoading(false);
+                      }
                     }
                   }}
                   disabled={loading}
-                  className="px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50"
-                  title="Manually confirm payload was retrieved"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50"
+                  title="Immediately destroy secret on Onetime Secret"
                 >
-                  Mark Viewed
+                  <Flame className="w-3.5 h-3.5" />
+                  <span>Burn Secret</span>
                 </button>
               )}
 

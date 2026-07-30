@@ -8,7 +8,8 @@ import {
   Trash2,
   ExternalLink,
   RefreshCw,
-  AlertCircle
+  AlertCircle,
+  Flame
 } from 'lucide-react';
 import { ReceiptModal } from '../components/ReceiptModal';
 import { SecretMetadata } from '../types';
@@ -63,8 +64,20 @@ export const HistoryPage: React.FC = () => {
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
+  const handleBurn = async (id: number) => {
+    if (!window.confirm('Are you sure you want to burn this secret payload immediately?')) {
+      return;
+    }
+    try {
+      await api.burnSecret(id);
+      fetchSecrets();
+    } catch (err: any) {
+      alert(err.message || 'Failed to burn secret');
+    }
+  };
+
   const handleDelete = async (id: number) => {
-    if (!window.confirm('Are you sure you want to burn this secret on Onetime Secret and delete local metadata?')) {
+    if (!window.confirm('Are you sure you want to delete this local metadata record?')) {
       return;
     }
     try {
@@ -239,11 +252,20 @@ export const HistoryPage: React.FC = () => {
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
+                      {!isViewer && item.status === 'Active' && (
+                        <button
+                          onClick={() => handleBurn(item.id)}
+                          className="p-1.5 text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded transition-colors"
+                          title="Burn Payload Immediately"
+                        >
+                          <Flame className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                       {!isViewer && (
                         <button
                           onClick={() => handleDelete(item.id)}
                           className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
-                          title="Burn & Delete Record"
+                          title="Delete Local Metadata Record"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

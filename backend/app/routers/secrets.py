@@ -138,18 +138,26 @@ def check_secret_status(
     
     new_status = meta.status
     viewed_at = meta.viewed_at
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    exp_time = crud.make_naive(meta.expiration_time)
 
-    # If state is viewed or raw viewed timestamp > 0
+    # If state is explicitly viewed or raw viewed timestamp > 0
     if ots_state in ("viewed", "received_and_viewed") or (viewed_ts and viewed_ts > 0):
         new_status = "Viewed"
         if not viewed_at:
             if isinstance(viewed_ts, (int, float)) and viewed_ts > 0:
                 viewed_at = datetime.fromtimestamp(viewed_ts, timezone.utc).replace(tzinfo=None)
             else:
-                viewed_at = datetime.now(timezone.utc).replace(tzinfo=None)
+                viewed_at = now
     elif ots_state in ("burned", "expired_or_not_found"):
-        if meta.status != "Viewed":
-            new_status = "Expired"
+        if meta.status == "Active":
+            # If OTS returns 404 before expiration time, recipient opened & destroyed payload!
+            if exp_time and now < exp_time:
+                new_status = "Viewed"
+                if not viewed_at:
+                    viewed_at = now
+            else:
+                new_status = "Expired"
 
     if new_status != meta.status or viewed_at != meta.viewed_at:
         meta = crud.update_secret_status(db, meta, new_status, viewed_at=viewed_at)
@@ -174,8 +182,8 @@ def check_secret_status(
         received=(meta.status == "Viewed")
     )
 
-@router.post("/{id}/mark-viewed", response_model=schemas.SecretMetadataResponse)
-def mark_secret_viewed(
+@router.post("/{id}/burn", response_model=schemas.SecretMetadataResponse)
+def burn_secret(
     id: int,
     request: Request,
     db: Session = Depends(get_db),
@@ -186,13 +194,14 @@ def mark_secret_viewed(
     if not meta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Secret record not found")
 
-    meta = crud.update_secret_status(db, meta, "Viewed", viewed_at=datetime.now(timezone.utc).replace(tzinfo=None))
+    OnetimeSecretClient.burn_secret(meta.secret_key, meta.metadata_key, db=db)
+    meta = crud.update_secret_status(db, meta, "Expired")
 
     crud.log_audit_action(
         db=db,
         username=current_user.username,
         user_id=current_user.id,
-        action="Marked Secret Viewed",
+        action="Burned Secret Payload",
         ip_address=client_ip,
         object_target=f"Secret Key: {meta.secret_key}",
         result="Success"
