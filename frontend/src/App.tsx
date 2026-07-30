@@ -9,6 +9,7 @@ import { HistoryPage } from './pages/History';
 import { UsersPage } from './pages/Users';
 import { AuditLogsPage } from './pages/AuditLogs';
 import { SettingsPage } from './pages/Settings';
+import { PublicSecretView } from './pages/PublicSecretView';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly }) => {
   const { user, token, loading, isAdmin } = useAuth();
@@ -38,6 +39,7 @@ export const App: React.FC = () => {
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/s/:key" element={<PublicSecretView />} />
 
           <Route
             path="/"

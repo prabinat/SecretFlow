@@ -5,7 +5,7 @@ import time
 
 from app.config import settings
 from app.database import engine, Base
-from app.routers import auth, secrets, dashboard, users, audit, settings as settings_router
+from app.routers import auth, secrets, dashboard, users, audit, settings as settings_router, public_secrets
 from seed import seed_db
 
 app = FastAPI(
@@ -53,6 +53,7 @@ def on_startup():
 # Include Routers
 app.include_router(auth.router)
 app.include_router(secrets.router)
+app.include_router(public_secrets.router)
 app.include_router(dashboard.router)
 app.include_router(users.router)
 app.include_router(audit.router)

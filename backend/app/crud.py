@@ -108,15 +108,18 @@ def update_user(db: Session, user: models.User, user_in: schemas.UserUpdate) -> 
 def create_secret_metadata(
     db: Session,
     secret_key: str,
-    metadata_key: Optional[str],
+    metadata_key: str,
     creator: models.User,
     secret_type: str,
     ttl_seconds: int,
     share_url: str,
-    recipient_email: Optional[str],
-    has_passphrase: bool
+    encrypted_content: str,
+    passphrase_hash: Optional[str] = None,
+    recipient_email: Optional[str] = None,
+    has_passphrase: bool = False
 ) -> models.SecretMetadata:
     expiration = utc_now() + timedelta(seconds=ttl_seconds)
+
     meta = models.SecretMetadata(
         secret_key=secret_key,
         metadata_key=metadata_key,
@@ -126,6 +129,8 @@ def create_secret_metadata(
         ttl_seconds=ttl_seconds,
         expiration_time=expiration,
         share_url=share_url,
+        encrypted_content=encrypted_content,
+        passphrase_hash=passphrase_hash,
         recipient_email=recipient_email,
         has_passphrase=has_passphrase,
         status="Active",

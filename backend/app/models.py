@@ -33,6 +33,8 @@ class SecretMetadata(Base):
     share_url = Column(String(255), nullable=False)
     recipient_email = Column(String(100), nullable=True)
     has_passphrase = Column(Boolean, default=False)
+    passphrase_hash = Column(String(255), nullable=True)
+    encrypted_content = Column(Text, nullable=True) # AES-256 payload, permanently wiped on read!
     status = Column(String(20), default="Active", index=True) # Active, Viewed, Expired, Failed
     created_at = Column(DateTime(timezone=True), default=utc_now)
     viewed_at = Column(DateTime(timezone=True), nullable=True)

@@ -1,10 +1,10 @@
+import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Request, Query
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app import schemas, crud, models, auth
-from app.ots_client import OnetimeSecretClient
+from app import schemas, crud, models, auth, security
 
 router = APIRouter(prefix="/api/secrets", tags=["Secrets"])
 
@@ -17,39 +17,35 @@ def create_secret(
 ):
     client_ip = request.client.host if request.client else "127.0.0.1"
 
-    try:
-        ots_res = OnetimeSecretClient.create_secret(
-            secret_content=payload.secret_content,
-            ttl=payload.ttl,
-            passphrase=payload.passphrase,
-            recipient=payload.recipient_email,
-            db=db
-        )
-    except Exception as e:
-        crud.log_audit_action(
-            db=db,
-            username=current_user.username,
-            user_id=current_user.id,
-            action="Created Secret",
-            ip_address=client_ip,
-            object_target=f"Type: {payload.secret_type}",
-            result="Failed",
-            details=str(e)
-        )
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Onetime Secret API creation failed: {str(e)}"
-        )
+    # Generate unique self-hosted secret token & metadata key
+    secret_key = uuid.uuid4().hex[:20]
+    metadata_key = f"meta_{secret_key}"
 
-    # Save ONLY metadata locally
+    # Build canonical share URL using request host/domain or configured domain
+    host_url = str(request.base_url).rstrip("/")
+    # Force https if behind reverse proxy
+    if host_url.startswith("http://") and "localhost" not in host_url and "127.0.0.1" not in host_url:
+        host_url = host_url.replace("http://", "https://")
+    
+    share_url = f"{host_url}/s/{secret_key}"
+
+    # Encrypt secret payload natively with AES-256
+    encrypted_payload = security.encrypt_secret_payload(payload.secret_content, secret_key)
+
+    # Hash optional passphrase
+    passphrase_hash = security.get_password_hash(payload.passphrase) if payload.passphrase else None
+
+    # Save to SQLite database
     meta = crud.create_secret_metadata(
         db=db,
-        secret_key=ots_res["secret_key"],
-        metadata_key=ots_res.get("metadata_key"),
+        secret_key=secret_key,
+        metadata_key=metadata_key,
         creator=current_user,
         secret_type=payload.secret_type,
-        ttl_seconds=ots_res.get("ttl", payload.ttl),
-        share_url=ots_res["share_url"],
+        ttl_seconds=payload.ttl,
+        share_url=share_url,
+        encrypted_content=encrypted_payload,
+        passphrase_hash=passphrase_hash,
         recipient_email=payload.recipient_email,
         has_passphrase=bool(payload.passphrase)
     )
@@ -90,7 +86,6 @@ def list_secrets(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user)
 ):
-    # Technicians and Admins can see secrets; Viewers can view list read-only
     secrets = crud.search_secrets(
         db=db,
         status=status,
@@ -127,40 +122,12 @@ def check_secret_status(
     if not meta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Secret record not found")
 
-    receipt = OnetimeSecretClient.get_secret_receipt(
-        metadata_key=meta.metadata_key,
-        secret_key=meta.secret_key,
-        db=db
-    )
-
-    ots_state = receipt.get("state")
-    viewed_ts = receipt.get("viewed_at") or (receipt.get("raw", {}).get("viewed") if isinstance(receipt.get("raw"), dict) else None)
-    
-    new_status = meta.status
-    viewed_at = meta.viewed_at
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     exp_time = crud.make_naive(meta.expiration_time)
 
-    # If state is explicitly viewed or raw viewed timestamp > 0
-    if ots_state in ("viewed", "received_and_viewed") or (viewed_ts and viewed_ts > 0):
-        new_status = "Viewed"
-        if not viewed_at:
-            if isinstance(viewed_ts, (int, float)) and viewed_ts > 0:
-                viewed_at = datetime.fromtimestamp(viewed_ts, timezone.utc).replace(tzinfo=None)
-            else:
-                viewed_at = now
-    elif ots_state in ("burned", "expired_or_not_found"):
-        if meta.status == "Active":
-            # If OTS returns 404 before expiration time, recipient opened & destroyed payload!
-            if exp_time and now < exp_time:
-                new_status = "Viewed"
-                if not viewed_at:
-                    viewed_at = now
-            else:
-                new_status = "Expired"
-
-    if new_status != meta.status or viewed_at != meta.viewed_at:
-        meta = crud.update_secret_status(db, meta, new_status, viewed_at=viewed_at)
+    # Auto update expiration
+    if meta.status == "Active" and exp_time and now >= exp_time:
+        meta = crud.update_secret_status(db, meta, "Expired")
 
     crud.log_audit_action(
         db=db,
@@ -194,7 +161,7 @@ def burn_secret(
     if not meta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Secret record not found")
 
-    OnetimeSecretClient.burn_secret(meta.secret_key, meta.metadata_key, db=db)
+    meta.encrypted_content = None
     meta = crud.update_secret_status(db, meta, "Expired")
 
     crud.log_audit_action(
@@ -221,10 +188,6 @@ def delete_secret(
     if not meta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Secret record not found")
 
-    # Burn on Onetime Secret if active
-    OnetimeSecretClient.burn_secret(meta.secret_key, meta.metadata_key, db=db)
-    
-    key_str = meta.secret_key
     crud.delete_secret_metadata(db, meta)
 
     crud.log_audit_action(
@@ -233,8 +196,8 @@ def delete_secret(
         user_id=current_user.id,
         action="Deleted Secret Record",
         ip_address=client_ip,
-        object_target=f"Secret Key: {key_str}",
+        object_target=f"Secret Key: {meta.secret_key}",
         result="Success"
     )
 
-    return {"message": "Secret record burned and metadata removed from system"}
+    return {"message": "Secret metadata record deleted permanently"}
