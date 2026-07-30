@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  ShieldAlert,
   ShieldCheck,
   Lock,
   Eye,
   EyeOff,
   Copy,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  ExternalLink
 } from 'lucide-react';
 import { api } from '../services/api';
 import { PublicSecretPayload } from '../types';
@@ -80,7 +80,7 @@ export const PublicSecretView: React.FC = () => {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-xl w-full bg-white border border-amber-200/80 rounded-3xl shadow-2xl shadow-amber-500/10 overflow-hidden p-6 sm:p-10 relative z-10 space-y-6">
-
+        
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <SecretFlowLogo size="lg" className="mx-auto mb-3" />
@@ -103,7 +103,7 @@ export const PublicSecretView: React.FC = () => {
         ) : payload ? (
           /* Secret Display Box */
           <div className="space-y-6 animate-in fade-in zoom-in duration-200">
-
+            
             {/* Single-Use Warning Box */}
             <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -145,10 +145,11 @@ export const PublicSecretView: React.FC = () => {
             {/* Copy Action Button */}
             <button
               onClick={handleCopy}
-              className={`w-full py-3.5 font-bold text-sm rounded-xl transition-all duration-150 flex items-center justify-center gap-2 ${copied
+              className={`w-full py-3.5 font-bold text-sm rounded-xl transition-all duration-150 flex items-center justify-center gap-2 ${
+                copied
                   ? 'bg-emerald-600 text-white'
                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-lg shadow-amber-500/25'
-                }`}
+              }`}
             >
               {copied ? (
                 <>
@@ -206,20 +207,21 @@ export const PublicSecretView: React.FC = () => {
               </button>
             </form>
           </div>
-        {/* Public Marketing & Branding Banner */}
-        <div className="pt-4 border-t border-slate-100 text-center space-y-1.5">
-          <p className="text-xs font-black text-slate-900">Secret Flow</p>
-          <p className="text-[11px] text-slate-500">
-            Need to share passwords or credentials securely with clients or team members?
+        )}
+
+        {/* Public OpsSphereTech Marketing & Branding Banner */}
+        <div className="pt-5 border-t border-amber-100 text-center space-y-1.5">
+          <p className="text-[11px] font-medium text-slate-500">
+            Need a secure tool setup or IT infrastructure for your business?
           </p>
           <a
-            href="/"
+            href="https://opsspheretech.in/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors group"
           >
-            <span>Create Your Own Secure Link</span>
-            <span>&rarr;</span>
+            <span>Setup by OpsSphereTech</span>
+            <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>
       </div>
