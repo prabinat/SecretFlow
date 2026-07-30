@@ -113,6 +113,17 @@ export const api = {
     return handleResponse<ReceiptData>(res);
   },
 
+  async getPublicSecretInfo(key: string): Promise<{
+    secret_key: string;
+    has_passphrase: boolean;
+    secret_type: string;
+    created_by: string;
+    created_at: string;
+  }> {
+    const res = await fetch(`${API_BASE}/public/s/${key}/info`);
+    return handleResponse(res);
+  },
+
   async getPublicSecret(key: string, passphrase?: string): Promise<PublicSecretPayload> {
     const query = passphrase ? `?passphrase=${encodeURIComponent(passphrase)}` : '';
     const res = await fetch(`${API_BASE}/public/s/${key}${query}`);

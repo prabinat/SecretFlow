@@ -7,6 +7,43 @@ from app import models, crud, security
 
 router = APIRouter(prefix="/api/public", tags=["Public Secrets"])
 
+@router.get("/s/{secret_key}/info")
+def get_public_secret_info(
+    secret_key: str,
+    db: Session = Depends(get_db)
+):
+    meta = crud.get_secret_metadata_by_key(db, secret_key)
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+
+    if not meta:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Secret link not found or has already been burned."
+        )
+
+    exp_time = crud.make_naive(meta.expiration_time)
+    if exp_time and now >= exp_time:
+        if meta.status == "Active":
+            crud.update_secret_status(db, meta, "Expired")
+        raise HTTPException(
+            status_code=status.HTTP_410_GONE,
+            detail="This secret link has expired."
+        )
+
+    if meta.status != "Active" or not meta.encrypted_content:
+        raise HTTPException(
+            status_code=status.HTTP_410_GONE,
+            detail="This secret payload has already been retrieved and permanently burned."
+        )
+
+    return {
+        "secret_key": meta.secret_key,
+        "has_passphrase": meta.has_passphrase,
+        "secret_type": meta.secret_type,
+        "created_by": meta.created_by_username,
+        "created_at": meta.created_at
+    }
+
 @router.get("/s/{secret_key}")
 def get_public_secret(
     secret_key: str,
