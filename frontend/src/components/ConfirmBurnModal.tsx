@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Flame, AlertTriangle } from 'lucide-react';
+import { Flame, AlertTriangle, X } from 'lucide-react';
 
 interface ConfirmBurnModalProps {
   isOpen: boolean;
@@ -8,15 +8,20 @@ interface ConfirmBurnModalProps {
   loading?: boolean;
 }
 
-export const ConfirmBurnModal: React.FC<ConfirmBurnModalProps> = ({ isOpen, onClose, onConfirm, loading }) => {
+export const ConfirmBurnModal: React.FC<ConfirmBurnModalProps> = ({
+  isOpen,
+  onClose,
+  onConfirm,
+  loading = false,
+}) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+      <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in">
         <div className="px-6 py-4 bg-amber-500 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Flame className="w-5 h-5" />
+            <Flame className="w-5 h-5 animate-pulse" />
             <h3 className="font-bold text-base">Burn Secret Link Immediately</h3>
           </div>
           <button
@@ -47,10 +52,10 @@ export const ConfirmBurnModal: React.FC<ConfirmBurnModalProps> = ({ isOpen, onCl
               type="button"
               disabled={loading}
               onClick={onConfirm}
-              className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors disabled:opacity-50 flex items-center gap-1.5"
+              className="px-4 py-2 bg-red-600 text-white font-bold text-xs rounded-xl shadow-md hover:bg-red-700 transition-all hover-lift flex items-center gap-1.5 disabled:opacity-50"
             >
-              <Flame className="w-4 h-4" />
-              <span>{loading ? 'Burning...' : 'Confirm Burn'}</span>
+              <Flame className="w-3.5 h-3.5" />
+              <span>{loading ? 'Burning Secret...' : 'Burn Secret Now'}</span>
             </button>
           </div>
         </div>
