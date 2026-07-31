@@ -61,8 +61,8 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ secret, onClose }) =
 
   return (
     <>
-      <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-hidden animate-fade-in">
-        <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in max-h-[85vh] flex flex-col my-auto">
+      <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center p-4 pt-8 pb-12 overflow-y-auto animate-fade-in">
+        <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in flex flex-col mt-2 sm:mt-6 mb-6">
           {/* Header */}
           <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">

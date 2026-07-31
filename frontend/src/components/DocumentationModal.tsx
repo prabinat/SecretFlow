@@ -10,8 +10,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 lg:p-6 overflow-hidden animate-fade-in">
-      <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] shadow-2xl border border-slate-200 overflow-hidden animate-scale-in flex flex-col my-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center p-4 pt-8 pb-12 overflow-y-auto animate-fade-in">
+      <div className="bg-white rounded-3xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in flex flex-col mt-2 sm:mt-6 mb-6">
         
         {/* Header - High Contrast Crisp Styling */}
         <div className="px-8 py-6 bg-slate-900 text-white flex items-center justify-between shrink-0 border-b border-amber-500/30">

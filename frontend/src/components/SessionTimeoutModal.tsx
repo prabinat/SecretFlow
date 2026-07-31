@@ -20,8 +20,8 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
   const isCritical = secondsRemaining <= 15;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden bg-slate-950/70 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-md bg-white border border-amber-200 rounded-3xl shadow-2xl overflow-hidden animate-scale-in my-auto">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-8 pb-12 overflow-y-auto bg-slate-950/80 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-md bg-white border border-amber-200 rounded-3xl shadow-2xl overflow-hidden animate-scale-in mt-2 sm:mt-6 mb-6">
         {/* Animated Warning Banner Header */}
         <div className={`p-6 text-center ${isCritical ? 'bg-red-500 text-white' : 'bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 text-white'} transition-colors duration-300 relative overflow-hidden`}>
           <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]" />
