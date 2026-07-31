@@ -68,9 +68,14 @@ export const Sidebar: React.FC = () => {
           <div className="flex items-center gap-3">
             <SecretFlowLogo size="md" className="animate-pulse-glow" />
             <div>
-              <h1 className={`font-black text-base leading-tight tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                Secret Flow
-              </h1>
+              <div className="flex items-center gap-1.5">
+                <h1 className={`font-black text-base leading-tight tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                  Secret Flow
+                </h1>
+                <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold font-mono">
+                  v1.2.0
+                </span>
+              </div>
               <p className="text-[10px] text-amber-700 font-extrabold tracking-wider uppercase">Security Portal</p>
             </div>
           </div>
