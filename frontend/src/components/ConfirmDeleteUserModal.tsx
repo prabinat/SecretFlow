@@ -20,7 +20,7 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
   if (!isOpen || !user) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center p-4 pt-8 pb-12 overflow-y-auto animate-fade-in">
+    <div className="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-start justify-center p-4 pt-6 pb-12 overflow-y-auto animate-fade-in">
       <div className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in mt-2 sm:mt-6 mb-6">
         <div className="px-6 py-4 bg-red-600 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">

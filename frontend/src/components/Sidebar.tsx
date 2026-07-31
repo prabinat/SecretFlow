@@ -55,36 +55,38 @@ export const Sidebar: React.FC = () => {
   return (
     <>
       <aside
-        className={`w-64 flex flex-col h-screen fixed left-0 top-0 z-30 transition-colors duration-300 ${isLight
+        className={`w-[270px] flex flex-col h-screen fixed left-0 top-0 z-30 transition-colors duration-300 ${isLight
             ? 'bg-white text-slate-700 border-r border-slate-200 shadow-sm'
             : 'bg-slate-900 text-slate-300 border-r border-slate-800 shadow-xl'
           }`}
       >
         {/* Brand Header */}
         <div
-          className={`p-5 border-b flex items-center justify-between transition-colors duration-300 ${isLight ? 'border-slate-100 bg-slate-50/60' : 'border-slate-800/80 bg-slate-950/40'
+          className={`px-4 py-4 border-b flex items-center justify-between min-w-0 transition-colors duration-300 ${isLight ? 'border-slate-100 bg-slate-50/70' : 'border-slate-800/80 bg-slate-950/40'
             }`}
         >
-          <div className="flex items-center gap-3">
-            <SecretFlowLogo size="md" className="animate-pulse-glow" />
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h1 className={`font-black text-base leading-tight tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <SecretFlowLogo size="md" className="animate-pulse-glow shrink-0" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                <h1 className={`font-black text-base leading-none tracking-tight whitespace-nowrap ${isLight ? 'text-slate-900' : 'text-white'}`}>
                   Secret Flow
                 </h1>
-                <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold font-mono">
+                <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300/80 text-[10px] font-bold font-mono tracking-tight shrink-0 shadow-xs">
                   v1.2.0
                 </span>
               </div>
-              <p className="text-[10px] text-amber-700 font-extrabold tracking-wider uppercase">Security Portal</p>
+              <p className="text-[9.5px] text-amber-700 font-extrabold tracking-wider uppercase whitespace-nowrap mt-1">
+                Security Portal
+              </p>
             </div>
           </div>
 
           {/* Light / Dark Toggle */}
           <button
             onClick={toggleTheme}
-            className={`p-1.5 rounded-lg border transition-all duration-200 hover-lift ${isLight
-                ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+            className={`p-1.5 rounded-xl border transition-all duration-200 hover-lift shrink-0 ${isLight
+                ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100 shadow-xs'
                 : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
             title={`Switch to ${isLight ? 'Dark Slate' : 'Light Minimal'} Theme`}

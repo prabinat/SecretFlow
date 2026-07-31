@@ -27,7 +27,7 @@ export const Layout: React.FC = () => {
       <Sidebar />
 
       {/* Main Content Area */}
-      <div className="flex-1 ml-64 flex flex-col min-w-0 transition-all duration-300">
+      <div className="flex-1 ml-[270px] flex flex-col min-w-0 transition-all duration-300">
         <Header 
           title={currentRoute.title} 
           subtitle={currentRoute.subtitle}
