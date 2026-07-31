@@ -310,7 +310,7 @@ export const Dashboard: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                stats.recent_activity.map((item) => (
+                stats.recent_activity.slice(0, 5).map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3.5 px-6 font-medium text-slate-600">
                       {new Date(item.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
