@@ -68,7 +68,7 @@ export const SettingsPage: React.FC = () => {
       <div>
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight">System Configuration</h2>
         <p className="text-xs text-slate-500">
-          Manage your portal defaults and review system architecture documentation.
+          Manage your portal defaults and system workflow preferences.
         </p>
       </div>
 
@@ -87,7 +87,7 @@ export const SettingsPage: React.FC = () => {
       )}
 
       <form onSubmit={handleSave} className="space-y-6">
-        {/* System Documentation & How It Works Box */}
+        {/* How It Works Box */}
         <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-5 hover-lift">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div className="flex items-center gap-3">
@@ -95,8 +95,8 @@ export const SettingsPage: React.FC = () => {
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-base">System Architecture &amp; Documentation</h3>
-                <p className="text-xs text-slate-500">Learn how Secret Flow handles zero-knowledge encryption, burn-on-read, and security policy.</p>
+                <h3 className="font-bold text-slate-900 text-base">System Architecture &amp; Workflow</h3>
+                <p className="text-xs text-slate-500">Learn how Secret Flow handles zero-knowledge encryption, burn-on-read delivery, and security policies.</p>
               </div>
             </div>
 
@@ -106,7 +106,7 @@ export const SettingsPage: React.FC = () => {
               className="px-4 py-2 bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 rounded-xl text-xs font-bold transition-all hover-lift flex items-center gap-1.5 shrink-0"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>How It Works Documentation</span>
+              <span>How It Works</span>
             </button>
           </div>
 
@@ -120,7 +120,7 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setShowDocModal(true)}
               className="text-amber-700 hover:text-amber-800 font-bold text-xs hover:underline"
             >
-              Read Docs &rarr;
+              View Overview &rarr;
             </button>
           </div>
         </div>
@@ -198,7 +198,7 @@ export const SettingsPage: React.FC = () => {
         )}
       </form>
 
-      {/* How It Works Documentation Modal */}
+      {/* How It Works Overview Modal */}
       <DocumentationModal isOpen={showDocModal} onClose={() => setShowDocModal(false)} />
     </div>
   );

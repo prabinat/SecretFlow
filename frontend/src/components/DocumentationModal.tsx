@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, BookOpen, ShieldCheck, Flame, Lock, Clock, Key, Server, FileText } from 'lucide-react';
+import { X, BookOpen, ShieldCheck, Flame, Lock, Key, FileText } from 'lucide-react';
 
 interface DocumentationModalProps {
   isOpen: boolean;
@@ -10,8 +10,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-4 pt-8 pb-8 overflow-y-auto animate-fade-in">
-      <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in max-h-[88vh] flex flex-col my-auto sm:my-6">
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-hidden animate-fade-in">
+      <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in max-h-[85vh] flex flex-col my-auto">
         
         {/* Header */}
         <div className="px-8 py-5 bg-gradient-to-r from-slate-900 via-slate-800 to-amber-950 text-white flex items-center justify-between shrink-0 border-b border-amber-500/20">
@@ -20,8 +20,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-lg text-white tracking-tight">System Architecture &amp; How It Works</h3>
-              <p className="text-xs text-amber-300/80">Secret Flow Security Engine Documentation</p>
+              <h3 className="font-extrabold text-lg text-white tracking-tight">How It Works</h3>
+              <p className="text-xs text-amber-300/80">Secret Flow Security Engine &amp; Workflow Overview</p>
             </div>
           </div>
           <button
@@ -32,8 +32,8 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
           </button>
         </div>
 
-        {/* Content Area */}
-        <div className="p-8 space-y-8 overflow-y-auto flex-1 text-slate-700 text-xs leading-relaxed">
+        {/* Content Area - Single Internal Scrollbar */}
+        <div className="p-8 space-y-8 overflow-y-auto flex-1 custom-scrollbar text-slate-700 text-xs leading-relaxed">
           
           {/* Section 1: Core Overview */}
           <div className="space-y-3">
@@ -113,7 +113,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
               <ul className="list-disc pl-4 space-y-1.5 text-slate-600 text-[11px]">
                 <li><strong>Role-Based Access Control (RBAC):</strong> Admin, Technician, and Viewer accounts dictate creation, user management, and configuration capabilities.</li>
                 <li><strong>Full Security Audit Trail:</strong> System logs all key creation events, IP metadata, retrieval timestamps, and manual link burns in the Audit Logs.</li>
-                <li><strong>Session Timeout Inactivity Safeguard:</strong> Automatically logs out inactive technician sessions after 15 minutes of inactivity to protect sensitive workstations.</li>
+                <li><strong>Session Timeout Inactivity Safeguard:</strong> Automatically logs out inactive technician sessions after period of inactivity to protect sensitive workstations.</li>
               </ul>
             </div>
           </div>
@@ -126,7 +126,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
             onClick={onClose}
             className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
           >
-            Close Documentation
+            Close Overview
           </button>
         </div>
 
