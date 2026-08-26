@@ -13,7 +13,6 @@ import {
 import { api } from '../services/api';
 import { PublicSecretPayload } from '../types';
 import { SecretFlowLogo } from '../components/SecretFlowLogo';
-import { OpsSphereBanner } from '../components/OpsSphereBanner';
 
 export const PublicSecretView: React.FC = () => {
   const { key } = useParams<{ key: string }>();
@@ -85,8 +84,8 @@ export const PublicSecretView: React.FC = () => {
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <SecretFlowLogo size="lg" className="mx-auto mb-3" />
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Secret Flow</h1>
-          <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Secure Credential Delivery</p>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">SecretFlow</h1>
+          <p className="text-xs text-amber-700 font-bold tracking-wider uppercase">Secure Secret Sharing Platform</p>
         </div>
 
         {loading ? (
@@ -210,8 +209,12 @@ export const PublicSecretView: React.FC = () => {
           </div>
         )}
 
-        {/* Public OpsSphereTech Marketing & Branding Banner */}
-        <OpsSphereBanner />
+        {/* Footer Branding */}
+        <div className="w-full mt-6 text-center pt-4 border-t border-slate-100">
+          <p className="text-xs text-slate-400 font-medium">
+            SecretFlow • Secure Secret Sharing Platform
+          </p>
+        </div>
       </div>
     </div>
   );

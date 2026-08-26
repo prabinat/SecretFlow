@@ -10,7 +10,7 @@ from seed import seed_db
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Internal MSP Management Portal for Onetime Secret Integration",
+    description="Secure Secret Sharing Platform",
     version="1.0.0"
 )
 

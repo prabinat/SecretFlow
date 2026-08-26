@@ -16,7 +16,7 @@ export const SettingsPage: React.FC = () => {
   // Form State
   const [defaultTtl, setDefaultTtl] = useState(3600);
   const [defaultSecretType, setDefaultSecretType] = useState('Administrator Password');
-  const [appName, setAppName] = useState('Secret Flow Portal');
+  const [appName, setAppName] = useState('SecretFlow');
 
   const { isAdmin } = useAuth();
 
@@ -89,7 +89,7 @@ export const SettingsPage: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-black text-slate-950 leading-tight">Secret Flow Portal</h3>
+                <h3 className="text-lg font-black text-slate-950 leading-tight">SecretFlow</h3>
                 <span className="px-2 py-0.5 rounded-full bg-slate-950 text-amber-400 text-xs font-mono font-bold shadow-sm">
                   v1.2.0
                 </span>

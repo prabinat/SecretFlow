@@ -4,7 +4,6 @@ import { Lock, User, AlertCircle, KeyRound, ShieldAlert, CheckCircle2 } from 'lu
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { SecretFlowLogo } from '../components/SecretFlowLogo';
-import { OpsSphereBanner } from '../components/OpsSphereBanner';
 
 export const Login: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -58,15 +57,15 @@ export const Login: React.FC = () => {
           <div className="relative z-10 flex items-center gap-3">
             <SecretFlowLogo size="lg" className="animate-pulse-glow" />
             <div>
-              <h2 className="font-black text-slate-950 text-xl leading-tight">Secret Flow</h2>
-              <p className="text-[11px] text-slate-900 font-extrabold uppercase tracking-wider">Security Portal</p>
+              <h2 className="font-black text-slate-950 text-xl leading-tight">SecretFlow</h2>
+              <p className="text-[11px] text-slate-900 font-extrabold uppercase tracking-wider">Security Platform</p>
             </div>
           </div>
 
           {/* Middle Banner Info */}
           <div className="relative z-10 space-y-3 my-auto py-12">
             <h3 className="text-3xl font-black text-slate-950 leading-tight tracking-tight">
-              One-Time Password &amp; Secret Sharing Portal
+              Secure Secret Sharing Platform
             </h3>
 
             <p className="text-sm text-slate-900 font-medium leading-relaxed max-w-md">
@@ -85,8 +84,8 @@ export const Login: React.FC = () => {
           {/* Mobile Header Logo */}
           <div className="text-center lg:hidden mb-6">
             <SecretFlowLogo size="lg" className="mx-auto mb-2 animate-pulse-glow" />
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Secret Flow</h1>
-            <p className="text-xs text-amber-700 font-bold uppercase mt-0.5">Security Portal</p>
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">SecretFlow</h1>
+            <p className="text-xs text-amber-700 font-bold uppercase mt-0.5">Secure Secret Sharing Platform</p>
           </div>
 
           <div className="mb-6">
@@ -169,8 +168,12 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* OpsSphereTech Marketing Banner */}
-          <OpsSphereBanner />
+          {/* Footer Branding */}
+          <div className="w-full mt-6 text-center pt-4 border-t border-slate-100">
+            <p className="text-xs text-slate-400 font-medium">
+              SecretFlow • Secure Secret Sharing Platform
+            </p>
+          </div>
         </div>
       </div>
     </div>

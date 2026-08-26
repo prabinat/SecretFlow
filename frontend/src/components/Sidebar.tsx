@@ -70,7 +70,7 @@ export const Sidebar: React.FC = () => {
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap">
                 <h1 className={`font-black text-base leading-none tracking-tight whitespace-nowrap ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                  Secret Flow
+                  SecretFlow
                 </h1>
                 <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300/80 text-[10px] font-bold font-mono tracking-tight shrink-0 shadow-xs">
                   v1.2.0

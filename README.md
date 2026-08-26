@@ -1,6 +1,6 @@
-# Secret Flow Security Portal (v1.2.0)
+# SecretFlow - Secure Secret Sharing Platform (v1.2.0)
 
-> Professional self-hosted single-use credential sharing portal with native AES-256-GCM encryption, automatic burn-on-read destruction, and session inactivity protection.
+> Professional self-hosted single-use credential sharing platform with native AES-256-GCM encryption, automatic burn-on-read destruction, and session inactivity protection.
 
 [![Version](https://img.shields.io/badge/version-v1.2.0-amber.svg)](https://github.com/prabinat/SecretFlow)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -19,7 +19,7 @@
 - **Role-Based Access Control (RBAC)**: `Admin`, `Technician`, `Viewer` roles.
 - **Security Audit Logging**: Immutable security tracking for logins, secret creation, recipient retrieval, and manual burns with IP telemetry.
 - **Rich Responsive UI Animations**: Smooth keyframe transitions, card hover elevation, and clean single-scrollbar modal dialogs.
-- **Custom Branding & Marketing Badge**: Seamless pill badge (`Deployed by OpsSphereTech ↗`) linking to your website.
+- **Custom Branding & Identity**: Clean and modern SecretFlow interface customized for secure credential sharing.
 
 ---
 

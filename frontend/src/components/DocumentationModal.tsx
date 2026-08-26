@@ -22,7 +22,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
             <div>
               <h3 className="font-black text-xl text-white tracking-tight leading-tight">How It Works</h3>
               <p className="text-xs text-amber-400 font-bold tracking-wide mt-0.5">
-                Secret Flow Security Engine &amp; Workflow Overview
+                SecretFlow Security Engine &amp; Workflow Overview
               </p>
             </div>
           </div>
@@ -45,7 +45,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ isOpen, 
               <h4>1. Overview &amp; Zero-Knowledge Principles</h4>
             </div>
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-slate-700 leading-relaxed font-medium text-xs">
-              Secret Flow is a self-hosted one-time password and temporary credential sharing platform. It enables technicians and administrators to securely share confidential passwords, API tokens, VPN keys, and client access credentials via single-use encrypted URLs without sending sensitive data over plain email or messaging apps.
+              SecretFlow is a self-hosted one-time password and temporary credential sharing platform. It enables technicians and administrators to securely share confidential passwords, API tokens, VPN keys, and client access credentials via single-use encrypted URLs without sending sensitive data over plain email or messaging apps.
             </div>
           </div>
 
