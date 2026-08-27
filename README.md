@@ -50,7 +50,7 @@ Add an **A Record** pointing to your server's public IP address:
 
 | Type | Host / Name | Value / Target | Proxy Status | TTL |
 |---|---|---|---|---|
-| **A** | `secretflow` | `YOUR_PUBLIC_IP` | Proxied (Orange Cloud) | Auto |
+| **A** | `hostname` | `YOUR_PUBLIC_IP` | Proxied (Orange Cloud) | Auto |
 
 ---
 
