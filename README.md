@@ -93,10 +93,15 @@ docker compose up -d --build
 
 ---
 
-## 🔑 Initial Default Admin Account
+## 🔐 Administrator Credentials and Deployment Security
 
-| Username | Email | Role | Default Password |
-|---|---|---|---|
-| `Admin` | `admin@test.com` | Admin | `AdminPass123!` |
+**Security warning:** Do not use publicly documented or shared administrator credentials on any deployed instance.
 
-*Change password immediately after first login via the user profile footer or Users page.*
+Before exposing SecretFlow to a network, inspect the application’s account initialization and authentication configuration. Ensure the administrator password is unique, strong, and changed before accepting real secrets. Restrict access until this is verified.
+
+- Do not commit passwords, API keys, tokens, or real credentials to the repository.
+- Use a supported secure secret-injection method for deployment configuration, and keep secret files out of version control.
+- Verify that default or test accounts cannot be used to sign in to a deployed instance.
+- Review access controls, TLS, rate limits, audit logging, and backup handling before production use.
+
+**Note:** This documentation update does not change application code or prove that default credentials are disabled. Deployment operators must verify the actual authentication behavior.
